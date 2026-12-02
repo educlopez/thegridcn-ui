@@ -49,6 +49,7 @@ export default async function InstallPage() {
       subtitle={subtitle}
     >
       <TechnicalDocSchema
+        dateModified="2026-12-01"
         description={subtitle}
         path="/docs/install"
         title={heading}

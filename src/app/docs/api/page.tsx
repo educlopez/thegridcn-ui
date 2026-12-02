@@ -49,6 +49,7 @@ export default async function ApiDocsPage() {
       subtitle={subtitle}
     >
       <TechnicalDocSchema
+        dateModified="2026-08-21"
         description={subtitle}
         path="/docs/api"
         title={heading}

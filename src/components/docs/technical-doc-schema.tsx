@@ -1,18 +1,21 @@
 import { SITE_ORIGIN } from "@/lib/site";
 
 export function TechnicalDocSchema({
+  dateModified,
   description,
   path,
   title,
 }: {
+  dateModified: string;
   description: string;
-  path: "/docs/api" | "/docs/install";
+  path: "/contributing" | "/docs/api" | "/docs/install";
   title: string;
 }) {
   const url = `${SITE_ORIGIN}${path}`;
   const data = {
     "@context": "https://schema.org",
-    "@type": "TechArticle",
+    "@type": ["Article", "TechArticle"],
+    dateModified,
     description,
     headline: title,
     inLanguage: "en",
@@ -21,11 +24,17 @@ export function TechnicalDocSchema({
   };
 
   return (
-    <script
-      dangerouslySetInnerHTML={{
-        __html: JSON.stringify(data).replace(/</g, "\\u003c"),
-      }}
-      type="application/ld+json"
-    />
+    <>
+      <script
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(data).replace(/</g, "\\u003c"),
+        }}
+        type="application/ld+json"
+      />
+      <p className="mb-4 text-muted-foreground text-xs">
+        Documentation updated{" "}
+        <time dateTime={dateModified}>{dateModified}</time>
+      </p>
+    </>
   );
 }
