@@ -79,6 +79,7 @@ export function templatePageMetadata(slug: TemplatePageSlug): Metadata {
       description: page.description,
       images: [{ height: 630, url: page.ogImage, width: 1200 }],
       title: page.title,
+      type: "website",
       url,
     },
     title: page.title,

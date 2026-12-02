@@ -142,17 +142,12 @@ export default function RootLayout({
                   url: "https://thegridcn.com",
                 },
                 {
-                  "@type": "SoftwareApplication",
-                  applicationCategory: "DeveloperApplication",
+                  "@type": "SoftwareSourceCode",
+                  codeRepository: "https://github.com/educlopez/thegridcn-ui",
                   description:
                     "A Tron-inspired theme and component library for shadcn/ui with 100+ components, 6 Greek god color themes, Three.js 3D effects, and HUD-style UI elements.",
                   name: "thegridcn",
-                  offers: {
-                    "@type": "Offer",
-                    price: 0,
-                    priceCurrency: "USD",
-                  },
-                  operatingSystem: "Web",
+                  runtimePlatform: "React",
                   url: "https://thegridcn.com",
                 },
                 {

@@ -11,7 +11,9 @@ export const metadata: Metadata = {
   openGraph: {
     description:
       "Enter the Grid. Race your light cycle against AI opponents in this Tron-inspired mini-game.",
+    images: [{ height: 630, url: "/og-image.png", width: 1200 }],
     title: "Light Cycle Arena | The Gridcn",
+    type: "website",
     url: "https://thegridcn.com/game",
   },
   title: "Light Cycle Arena | The Gridcn",
