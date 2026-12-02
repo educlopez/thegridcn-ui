@@ -1,11 +1,13 @@
 // TODO: add per-component routes at /components/[id] then include them here for deep SEO
 import type { MetadataRoute } from "next";
+import { getChangelogLastModified } from "@/lib/changelog-last-modified";
 
 const BASE_URL = "https://thegridcn.com";
 
 const TEMPLATE_SLUGS = ["dashboard", "landing", "blog", "login", "analytics"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
+  const changelogLastModified = getChangelogLastModified();
   const staticRoutes: MetadataRoute.Sitemap = [
     {
       changeFrequency: "weekly",
@@ -51,6 +53,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       priority: 0.6,
       url: `${BASE_URL}/changelog`,
+      ...(changelogLastModified ? { lastModified: changelogLastModified } : {}),
     },
     {
       changeFrequency: "monthly",
