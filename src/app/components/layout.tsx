@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { componentSections, standardComponents } from "@/lib/component-data";
+import { SITE_ORIGIN } from "@/lib/site";
 
 export const metadata: Metadata = {
   alternates: {
@@ -30,5 +32,34 @@ export default function ComponentsLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return children;
+  const url = `${SITE_ORIGIN}/components`;
+  const components = [
+    ...(componentSections["tron-movie"]?.items ?? []),
+    ...standardComponents,
+  ];
+  const catalog = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    itemListElement: components.map((component, index) => ({
+      "@type": "ListItem",
+      name: component.title,
+      position: index + 1,
+      url: `${url}#${encodeURIComponent(component.id)}`,
+    })),
+    name: "The Gridcn component catalog",
+    numberOfItems: components.length,
+    url,
+  };
+
+  return (
+    <>
+      <script
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(catalog).replace(/</g, "\\u003c"),
+        }}
+        type="application/ld+json"
+      />
+      {children}
+    </>
+  );
 }
