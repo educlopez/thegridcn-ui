@@ -1,9 +1,14 @@
 import type { Metadata } from "next";
 import { DocShell } from "@/components/docs/doc-shell";
 import { ProseDoc } from "@/components/docs/prose-doc";
+import { TechnicalDocSchema } from "@/components/docs/technical-doc-schema";
 import { renderMarkdownFile } from "@/lib/markdown";
 
 export const dynamic = "force-static";
+
+const heading = "Install Guide";
+const subtitle =
+  "Add thegridcn components, themes, and tokens to any shadcn/ui project with a single CLI call.";
 
 export const metadata: Metadata = {
   alternates: {
@@ -40,9 +45,14 @@ export default async function InstallPage() {
         { label: "Docs" },
         { label: "Install" },
       ]}
-      title="Install Guide"
-      subtitle="Add thegridcn components, themes, and tokens to any shadcn/ui project with a single CLI call."
+      title={heading}
+      subtitle={subtitle}
     >
+      <TechnicalDocSchema
+        description={subtitle}
+        path="/docs/install"
+        title={heading}
+      />
       <ProseDoc html={html} />
     </DocShell>
   );
