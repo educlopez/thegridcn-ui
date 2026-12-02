@@ -8,7 +8,6 @@ import {
   AnomalyBanner,
   HUDFrame,
   Leaderboard,
-  UplinkHeader,
 } from "@/components/thegridcn";
 import type { GamePhase } from "@/components/thegridcn/light-cycle-engine";
 import { LightCycleGame } from "@/components/thegridcn/light-cycle-game";
@@ -232,12 +231,12 @@ export function GameArena() {
   return (
     <main className="flex flex-1 flex-col items-center justify-center gap-4 px-4 py-6">
       {/* Top HUD bar */}
-      <div className="w-full max-w-[632px]">
-        <UplinkHeader
-          leftText="LIGHT CYCLE ARENA"
-          rightText={`WINS: ${wins} ${playing ? `• ${formatTime(elapsed)}` : ""}`}
-        />
-      </div>
+      <header className="flex w-full max-w-[632px] items-center justify-between border-primary/30 border-y bg-primary/5 px-4 py-1.5 font-mono text-[10px] tracking-widest">
+        <h1 className="text-primary">LIGHT CYCLE ARENA</h1>
+        <span className="text-primary">
+          {`WINS: ${wins} ${playing ? `• ${formatTime(elapsed)}` : ""}`}
+        </span>
+      </header>
 
       {/* Game canvas in HUD frame */}
       <div className="relative inline-block">
