@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { DocShell } from "@/components/docs/doc-shell";
 import { ProseDoc } from "@/components/docs/prose-doc";
+import { TechnicalDocSchema } from "@/components/docs/technical-doc-schema";
 import { TronHeader } from "@/components/layout";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { renderMarkdownFile } from "@/lib/markdown";
@@ -44,6 +45,12 @@ export default async function ContributingPage() {
           title="Contributing"
           subtitle="Keep contributions focused and small. Follow the patterns that already exist."
         >
+          <TechnicalDocSchema
+            dateModified="2026-11-18"
+            description="Local setup, adding components and themes, commit conventions, and PR guidelines."
+            path="/contributing"
+            title="Contributing"
+          />
           <ProseDoc html={html} />
         </DocShell>
       </main>

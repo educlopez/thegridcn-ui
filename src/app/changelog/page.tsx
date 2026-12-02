@@ -199,9 +199,12 @@ export default function ChangelogPage() {
                                 >
                                   {commit.hash}
                                 </a>
-                                <span className="text-muted-foreground">
+                                <time
+                                  className="text-muted-foreground"
+                                  dateTime={commit.date}
+                                >
                                   {commit.date}
-                                </span>
+                                </time>
                               </div>
                               <p className="text-foreground/85 text-sm">
                                 {commit.message}
