@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { DocShell } from "@/components/docs/doc-shell";
 import { TronHeader } from "@/components/layout";
 import { SiteFooter } from "@/components/layout/site-footer";
+import { getChangelogLastModified } from "@/lib/changelog-last-modified";
 import { cn } from "@/lib/utils";
 
 export const dynamic = "force-static";
@@ -129,16 +130,38 @@ function formatMonth(ym: string) {
 export default function ChangelogPage() {
   const commits = loadCommits(50);
   const groups = groupByMonth(commits);
+  const dateModified =
+    commits.length > 0 ? getChangelogLastModified() : undefined;
 
   return (
     <div className="relative min-h-screen bg-background">
       <TronHeader />
       <main>
+        {dateModified !== undefined && (
+          <script
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify({
+                "@context": "https://schema.org",
+                "@type": "WebPage",
+                dateModified,
+                name: "Changelog | The Gridcn",
+                url: "https://thegridcn.com/changelog",
+              }),
+            }}
+            type="application/ld+json"
+          />
+        )}
         <DocShell
           crumbs={[{ href: "/", label: "Home" }, { label: "Changelog" }]}
           title="Changelog"
           subtitle="Rolling log of what's shipped. Parsed from git history, categorized by Conventional Commits."
         >
+          {dateModified !== undefined && (
+            <p className="mb-6 font-mono text-muted-foreground text-xs">
+              Last updated{" "}
+              <time dateTime={dateModified}>{dateModified.slice(0, 10)}</time>
+            </p>
+          )}
           {groups.length === 0 ? (
             <p className="font-mono text-muted-foreground text-sm">
               No commits indexed at build time.
