@@ -34,10 +34,11 @@ Then:
 
 ```bash
 npx shadcn@latest add @thegridcn/radix-vega
+npx shadcn@latest add @thegridcn/ui-sdk-nova
 npx shadcn@latest add @thegridcn/radar
 ```
 
-`radix-vega` and `base-vega` are `registry:base` presets that set `components.json` `style` to Radix or Base UI (Vega / New York). Theme CSS and HUD items work with either; copied `ui/` components still ship Radix source.
+`radix-vega`, `base-vega`, `ui-sdk-nova`, and `ui-sdk-vega` are `registry:base` presets that set `components.json` `style`. Theme CSS and HUD items work with any of them. Root `/r/{name}.json` still ships Radix source for copied `ui/` items. UI SDK presets point `@thegridcn` at `/r/styles/{style}/{name}.json`, where those items are passthroughs that do not overwrite official primitives.
 
 Themed payload (merges theme CSS into the registry item):
 

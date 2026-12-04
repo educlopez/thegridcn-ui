@@ -423,6 +423,47 @@ export function getOpenApiDocument() {
           tags: ["registry"],
         },
       },
+      "/r/styles/{style}/{name}.json": {
+        get: {
+          description:
+            "Style-scoped registry item. UI SDK presets point @thegridcn here so copied ui/ primitives do not overwrite official files.",
+          operationId: "getStyledRegistryItem",
+          parameters: [
+            {
+              in: "path",
+              name: "style",
+              required: true,
+              schema: { type: "string" },
+            },
+            {
+              in: "path",
+              name: "name",
+              required: true,
+              schema: { type: "string" },
+            },
+          ],
+          responses: {
+            "200": {
+              content: {
+                "application/json": {
+                  schema: { type: "object" },
+                },
+              },
+              description: "Registry item JSON for the given style",
+            },
+            "404": {
+              content: {
+                "application/json": {
+                  schema: { $ref: "#/components/schemas/Error" },
+                },
+              },
+              description: "Unknown registry item",
+            },
+          },
+          summary: "Get a style-scoped shadcn registry item",
+          tags: ["registry"],
+        },
+      },
       "/tokens/{theme}.css": {
         get: {
           operationId: "getThemeCss",

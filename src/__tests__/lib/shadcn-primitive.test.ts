@@ -15,6 +15,7 @@ describe("shadcn primitive install commands", () => {
   it("prefixes the matching registry:base preset", () => {
     expect(getPrimitivePreset("radix")).toBe("@thegridcn/radix-vega");
     expect(getPrimitivePreset("base")).toBe("@thegridcn/base-vega");
+    expect(getPrimitivePreset("ui-sdk")).toBe("@thegridcn/ui-sdk-nova");
     expect(buildShadcnAddCommand("npx shadcn@latest add", "base")).toBe(
       "npx shadcn@latest add @thegridcn/base-vega"
     );
@@ -52,10 +53,15 @@ describe("shadcn primitive install commands", () => {
   it("builds a downloadable components.json for each primitive", () => {
     const radix = JSON.parse(getComponentsJson("radix"));
     const base = JSON.parse(getComponentsJson("base"));
+    const uiSdk = JSON.parse(getComponentsJson("ui-sdk"));
 
     expect(radix.style).toBe("radix-vega");
     expect(base.style).toBe("base-vega");
+    expect(uiSdk.style).toBe("ui-sdk-nova");
     expect(radix.registries["@thegridcn"]).toContain("/r/{name}.json");
     expect(base.registries["@thegridcn"]).toBe(radix.registries["@thegridcn"]);
+    expect(uiSdk.registries["@thegridcn"]).toContain(
+      "/r/styles/{style}/{name}.json"
+    );
   });
 });
