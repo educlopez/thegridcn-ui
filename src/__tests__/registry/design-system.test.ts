@@ -8,6 +8,8 @@ import {
   mergeDesignSystemItems,
   REGISTRY_BASE_ITEMS,
   REGISTRY_FONTS,
+  THEGRIDCN_REGISTRY_STYLE_URL,
+  THEGRIDCN_REGISTRY_URL,
 } from "@/registry/design-system";
 
 interface RegistryFont {
@@ -18,6 +20,7 @@ interface RegistryFont {
 }
 
 interface RegistryFileItem {
+  config?: { registries?: Record<string, string>; style?: string };
   files?: Array<{ path: string }>;
   font?: RegistryFont;
   name: string;
@@ -30,23 +33,34 @@ const publishedRegistry = JSON.parse(
 ) as { items: RegistryFileItem[] };
 
 describe("design-system registry items", () => {
-  it("maps primitives to shadcn 4.18 style names", () => {
+  it("maps primitives to shadcn style names", () => {
     expect(getRegistryStyleName("radix")).toBe("radix-vega");
     expect(getRegistryStyleName("base")).toBe("base-vega");
+    expect(getRegistryStyleName("ui-sdk")).toBe("ui-sdk-nova");
+    expect(getRegistryStyleName("ui-sdk", "vega")).toBe("ui-sdk-vega");
   });
 
-  it("ships registry:base presets for Radix and Base UI", () => {
+  it("ships registry:base presets for Radix, Base UI, and UI SDK", () => {
     const radix = getRegistryBaseItem("radix");
     const base = getRegistryBaseItem("base");
+    const uiSdk = getRegistryBaseItem("ui-sdk");
+    const uiSdkVega = getRegistryBaseItem("ui-sdk", "vega");
 
-    expect(REGISTRY_BASE_ITEMS).toHaveLength(2);
+    expect(REGISTRY_BASE_ITEMS).toHaveLength(4);
     expect(radix.type).toBe("registry:base");
     expect(base.type).toBe("registry:base");
+    expect(uiSdk.type).toBe("registry:base");
     expect(radix.config.style).toBe("radix-vega");
     expect(base.config.style).toBe("base-vega");
-    expect(radix.config.registries["@thegridcn"]).toContain("/r/{name}.json");
-    expect(base.config.registries["@thegridcn"]).toBe(
-      radix.config.registries["@thegridcn"]
+    expect(uiSdk.config.style).toBe("ui-sdk-nova");
+    expect(uiSdkVega.config.style).toBe("ui-sdk-vega");
+    expect(radix.config.registries["@thegridcn"]).toBe(THEGRIDCN_REGISTRY_URL);
+    expect(base.config.registries["@thegridcn"]).toBe(THEGRIDCN_REGISTRY_URL);
+    expect(uiSdk.config.registries["@thegridcn"]).toBe(
+      THEGRIDCN_REGISTRY_STYLE_URL
+    );
+    expect(uiSdkVega.config.registries["@thegridcn"]).toBe(
+      THEGRIDCN_REGISTRY_STYLE_URL
     );
   });
 
@@ -99,9 +113,21 @@ describe("design-system registry items", () => {
   });
 
   it("does not publish bare dependencies that only exist in this registry", () => {
+    const uiPrimitiveNames = new Set(
+      publishedRegistry.items
+        .filter((item) =>
+          (item.files ?? []).some((file) =>
+            file.path.includes("/components/ui/")
+          )
+        )
+        .map((item) => item.name)
+    );
     const ownOnlyNames = new Set(
       publishedRegistry.items
         .filter((item) => {
+          if (uiPrimitiveNames.has(item.name)) {
+            return false;
+          }
           if (
             item.type === "registry:font" ||
             item.type === "registry:base" ||
@@ -133,9 +159,14 @@ describe("design-system registry items", () => {
     const presets = publishedRegistry.items.filter(
       (item) => item.type === "registry:base"
     );
-    expect(presets).toHaveLength(2);
+    expect(presets).toHaveLength(4);
     expect(presets.map((item) => item.name)).toEqual(
-      expect.arrayContaining(["base-vega", "radix-vega"])
+      expect.arrayContaining([
+        "base-vega",
+        "radix-vega",
+        "ui-sdk-nova",
+        "ui-sdk-vega",
+      ])
     );
     for (const preset of presets) {
       expect(preset.registryDependencies).toEqual([
@@ -144,6 +175,12 @@ describe("design-system registry items", () => {
         "@thegridcn/font-geist-mono",
       ]);
     }
+
+    const uiSdkNova = presets.find((item) => item.name === "ui-sdk-nova");
+    expect(uiSdkNova?.config?.style).toBe("ui-sdk-nova");
+    expect(uiSdkNova?.config?.registries?.["@thegridcn"]).toContain(
+      "/r/styles/{style}/{name}.json"
+    );
   });
 
   it("merges design-system items without duplicating names", () => {
@@ -160,7 +197,9 @@ describe("design-system registry items", () => {
       "font-geist-mono",
       "radix-vega",
       "base-vega",
+      "ui-sdk-nova",
+      "ui-sdk-vega",
     ]);
-    expect(DESIGN_SYSTEM_ITEMS.length).toBe(5);
+    expect(DESIGN_SYSTEM_ITEMS.length).toBe(7);
   });
 });

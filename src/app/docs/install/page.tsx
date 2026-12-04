@@ -15,10 +15,10 @@ export const metadata: Metadata = {
     canonical: "https://thegridcn.com/docs/install",
   },
   description:
-    "Install The Gridcn theme and components with the shadcn CLI. Register the namespace, pick Radix UI or Base UI, and add themes and tokens to any React app.",
+    "Install The Gridcn theme and components with the shadcn CLI. Register the namespace, pick Radix UI, Base UI, or UI SDK, and add themes and tokens to any React app.",
   openGraph: {
     description:
-      "Install The Gridcn theme and components with the shadcn CLI. Register the namespace, pick Radix UI or Base UI, and add themes and tokens to any React app.",
+      "Install The Gridcn theme and components with the shadcn CLI. Register the namespace, pick Radix UI, Base UI, or UI SDK, and add themes and tokens to any React app.",
     images: [{ height: 630, url: "/api/og/tron", width: 1200 }],
     siteName: "The Gridcn",
     title: "Install The Gridcn theme for shadcn/ui | The Gridcn",
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     description:
-      "Install The Gridcn theme and components with the shadcn CLI. Register the namespace, pick Radix UI or Base UI, and add themes and tokens to any React app.",
+      "Install The Gridcn theme and components with the shadcn CLI. Register the namespace, pick Radix UI, Base UI, or UI SDK, and add themes and tokens to any React app.",
     images: ["/api/og/tron"],
     title: "Install The Gridcn theme for shadcn/ui | The Gridcn",
   },
@@ -49,7 +49,7 @@ export default async function InstallPage() {
       subtitle={subtitle}
     >
       <TechnicalDocSchema
-        dateModified="2026-12-01"
+        dateModified="2026-12-04"
         description={subtitle}
         path="/docs/install"
         title={heading}

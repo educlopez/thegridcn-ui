@@ -118,6 +118,7 @@ describe("openapi", () => {
 
     expect(spec.openapi).toBe("3.1.0");
     expect(spec.paths["/r/{name}.json"]).toBeDefined();
+    expect(spec.paths["/r/styles/{style}/{name}.json"]).toBeDefined();
     expect(spec.paths["/api/health"]).toBeDefined();
     expect(spec.paths["/api/registry/{component}"]).toBeDefined();
     expect(spec.servers[0]?.url).toBe("https://thegridcn.com");

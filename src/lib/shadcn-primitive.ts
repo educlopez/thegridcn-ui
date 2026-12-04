@@ -16,6 +16,11 @@ export const SHADCN_PRIMITIVES = [
     label: "Base UI",
     style: "base-vega",
   },
+  {
+    id: "ui-sdk" as const,
+    label: "UI SDK",
+    style: "ui-sdk-nova",
+  },
 ] as const;
 
 export const DEFAULT_SHADCN_PRIMITIVE: RegistryPrimitive = "radix";
