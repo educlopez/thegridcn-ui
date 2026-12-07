@@ -1,7 +1,12 @@
 import { existsSync } from "node:fs";
 import { readFile } from "node:fs/promises";
-import { join } from "node:path";
 import { type NextRequest, NextResponse } from "next/server";
+import {
+  readRegistrySegment,
+  registryDocumentPath,
+  resolvePublicRegistryFile,
+  resolveStyleRegistryFile,
+} from "@/lib/registry-path";
 import { resolveStyleVariantItem } from "@/registry/style-variants";
 
 /**
@@ -10,67 +15,59 @@ import { resolveStyleVariantItem } from "@/registry/style-variants";
  * Prefers the built file under public/r/styles. Falls back to transforming
  * the root registry item so `next dev` works before registry:build.
  */
+const jsonHeaders = {
+  "Cache-Control": "public, max-age=3600, s-maxage=3600",
+  "Content-Type": "application/json",
+};
+
 export async function GET(
   _request: NextRequest,
   { params }: { params: Promise<{ style: string; name: string }> }
 ) {
-  try {
-    const { style, name } = await params;
-    const componentName = name.replace(/\.json$/, "");
+  const { style, name } = await params;
+  const styleName = readRegistrySegment(style);
+  const componentName = readRegistrySegment(name);
+  if (!(styleName && componentName)) {
+    return NextResponse.json({ error: "Not found" }, { status: 404 });
+  }
 
-    const builtPath = join(
-      process.cwd(),
-      "public",
-      "r",
-      "styles",
-      style,
-      `${componentName}.json`
-    );
+  try {
+    const builtPath = resolveStyleRegistryFile(styleName, componentName);
+    if (!builtPath) {
+      return NextResponse.json({ error: "Not found" }, { status: 404 });
+    }
+
     if (existsSync(builtPath)) {
       const content = await readFile(builtPath, "utf-8");
       return NextResponse.json(JSON.parse(content), {
-        headers: {
-          "Cache-Control": "public, max-age=3600, s-maxage=3600",
-          "Content-Type": "application/json",
-        },
+        headers: jsonHeaders,
       });
     }
 
-    const rootPath = join(
-      process.cwd(),
-      "public",
-      "r",
-      `${componentName}.json`
-    );
-    if (existsSync(rootPath)) {
+    const rootPath = resolvePublicRegistryFile(componentName);
+    if (rootPath && existsSync(rootPath)) {
       const item = JSON.parse(await readFile(rootPath, "utf-8"));
-      return NextResponse.json(resolveStyleVariantItem(style, item), {
-        headers: {
-          "Cache-Control": "public, max-age=3600, s-maxage=3600",
-          "Content-Type": "application/json",
-        },
+      return NextResponse.json(resolveStyleVariantItem(styleName, item), {
+        headers: jsonHeaders,
       });
     }
 
-    const registryPath = join(process.cwd(), "registry.json");
+    const registryPath = registryDocumentPath();
     if (existsSync(registryPath)) {
       const registry = JSON.parse(await readFile(registryPath, "utf-8"));
       const item = registry.items?.find(
         (entry: { name: string }) => entry.name === componentName
       );
       if (item) {
-        return NextResponse.json(resolveStyleVariantItem(style, item), {
-          headers: {
-            "Cache-Control": "public, max-age=3600, s-maxage=3600",
-            "Content-Type": "application/json",
-          },
+        return NextResponse.json(resolveStyleVariantItem(styleName, item), {
+          headers: jsonHeaders,
         });
       }
     }
 
     return NextResponse.json(
       {
-        error: `Registry item "${componentName}" not found for style "${style}"`,
+        error: `Registry item "${componentName}" not found for style "${styleName}"`,
       },
       { status: 404 }
     );
