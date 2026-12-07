@@ -56,10 +56,34 @@ On [thegridcn.com](https://thegridcn.com) and in the [component explorer](https:
 
 Start from a UI SDK app (shadcn 4.24.0 or later), then **init** the Gridcn preset URL so `style` and `@thegridcn` are written. `npx shadcn add @thegridcn/ui-sdk-nova` leaves `components.json` unchanged. `--no-reinstall` skips the prompt to replace UI SDK primitives that `init --base ui-sdk` already wrote.
 
+The command the site generates assumes that starting point: a UI SDK app, then this `init` URL.
+
+`init --force` on an existing UI SDK project overwrites `style`, `baseColor`, and fonts with the Gridcn preset.
+
 ```bash
-npx shadcn@latest init --base ui-sdk --preset nova
-npx shadcn@latest init https://thegridcn.com/r/ui-sdk-nova.json --force --no-reinstall
-npx shadcn@latest add @thegridcn/dialog @thegridcn/select @thegridcn/data-card @thegridcn/radar @thegridcn/thegridcn-tabs
+npx shadcn@latest init \
+  --base ui-sdk --preset nova
+npx shadcn@latest init \
+  https://thegridcn.com/r/\
+ui-sdk-nova.json \
+  --force --no-reinstall
+npx shadcn@latest add \
+  @thegridcn/dialog \
+  @thegridcn/select \
+  @thegridcn/data-card \
+  @thegridcn/radar \
+  @thegridcn/thegridcn-tabs
+```
+
+Vega instead of Nova:
+
+```bash
+npx shadcn@latest init \
+  --base ui-sdk --preset vega
+npx shadcn@latest init \
+  https://thegridcn.com/r/\
+ui-sdk-vega.json \
+  --force --no-reinstall
 ```
 
 On that style, `@thegridcn/dialog` and `@thegridcn/select` are passthroughs: they depend on the official shadcn items (`dialog`, `select`) and do **not** write Radix copies over `components/ui/dialog.tsx` or `components/ui/select.tsx`. Data-card, radar, and the HUD tabs install as usual.

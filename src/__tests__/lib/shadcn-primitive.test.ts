@@ -24,7 +24,7 @@ describe("shadcn primitive install commands", () => {
       "npx shadcn@latest add @thegridcn/base-vega"
     );
     expect(buildShadcnAddCommand("npx shadcn@latest add", "ui-sdk")).toBe(
-      "npx shadcn@latest init https://thegridcn.com/r/ui-sdk-nova.json --force --no-reinstall"
+      "npx shadcn@latest init \\\n  https://thegridcn.com/r/\\\nui-sdk-nova.json \\\n  --force --no-reinstall"
     );
   });
 
@@ -62,7 +62,7 @@ describe("shadcn primitive install commands", () => {
         "data-card"
       )
     ).toBe(
-      "pnpm dlx shadcn@latest init https://thegridcn.com/r/ui-sdk-nova.json --force --no-reinstall && pnpm dlx shadcn@latest add @thegridcn/data-card"
+      "pnpm dlx shadcn@latest init \\\n  https://thegridcn.com/r/\\\nui-sdk-nova.json \\\n  --force --no-reinstall && \\\npnpm dlx shadcn@latest add \\\n  @thegridcn/data-card"
     );
   });
 
