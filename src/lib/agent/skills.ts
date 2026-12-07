@@ -42,15 +42,15 @@ The Gridcn is a Tron-inspired shadcn/ui theme and component registry. Components
 
 ## Configure Radix, Base UI, or UI SDK
 
-shadcn uses \`style: "radix-vega"\`, \`style: "base-vega"\`, or \`style: "ui-sdk-nova"\` in \`components.json\`. Apply a Gridcn preset (also registers \`@thegridcn\` and Tron fonts):
+shadcn uses \`style: "radix-vega"\`, \`style: "base-vega"\`, or \`style: "ui-sdk-nova"\` in \`components.json\`. Apply a Gridcn preset (also registers \`@thegridcn\` and Tron fonts). UI SDK needs shadcn 4.24+ and \`init <preset URL> --force\` — \`add\` of a registry:base item does not write style or registries:
 
 \`\`\`bash
 npx shadcn@latest add @thegridcn/radix-vega
 npx shadcn@latest add @thegridcn/base-vega
-npx shadcn@latest add @thegridcn/ui-sdk-nova
+npx shadcn@latest init https://thegridcn.com/r/ui-sdk-nova.json --force --no-reinstall
 \`\`\`
 
-This site uses Radix. Theme CSS and HUD components work with any of those bases. \`@thegridcn/button\` at the root registry URL still copies Radix source — Base UI apps should keep their own primitives for those. UI SDK apps must use \`@thegridcn/ui-sdk-nova\` (or \`ui-sdk-vega\`) so Dialog/Select stay official \`@ui-sdk/react\` files.
+This site uses Radix. Theme CSS and HUD components work with any of those bases. \`@thegridcn/button\` at the root registry URL still copies Radix source — Base UI apps should keep their own primitives for those. UI SDK apps must init the Gridcn preset URL so Dialog/Select stay official \`@ui-sdk/react\` files.
 
 ## Register the namespace
 

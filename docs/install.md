@@ -18,7 +18,7 @@ A project that shadcn/ui can write into:
 npx shadcn@latest init
 ```
 
-Pick **Radix UI**, **Base UI**, or **UI SDK**, then a style (Vega is the New York look this registry uses; UI SDK’s default is Nova). Base color: `neutral`. CSS variables: yes.
+Pick **Radix UI**, **Base UI**, or **UI SDK**, then a style (Vega is the New York look this registry uses). UI SDK support needs **shadcn 4.24.0 or later**. Base color: `neutral`. CSS variables: yes.
 
 Or skip the prompts and apply a Gridcn `registry:base` preset — see [Radix UI, Base UI, and UI SDK](#radix-ui-base-ui-and-ui-sdk).
 
@@ -26,7 +26,7 @@ Or skip the prompts and apply a Gridcn `registry:base` preset — see [Radix UI,
 
 ## Radix UI, Base UI, and UI SDK
 
-shadcn stores the primitive library in `components.json` `style` as `{library}-{style}`. Vega is this registry’s look (the old `new-york` style). UI SDK’s official default is Nova (`npx shadcn@latest init --base ui-sdk --preset nova`).
+shadcn stores the primitive library in `components.json` `style` as `{library}-{style}`. Vega is this registry’s look (the old `new-york` style). UI SDK ships Nova and Vega (`npx shadcn@latest init --base ui-sdk --preset nova` or `--preset vega`). Requires shadcn 4.24.0 or later.
 
 | `style` | Primitive library | Preset |
 | --- | --- | --- |
@@ -41,8 +41,9 @@ A project can only have one of those values. Apply the matching preset and it wr
 npx shadcn@latest add @thegridcn/radix-vega
 # or
 npx shadcn@latest add @thegridcn/base-vega
-# or, on a UI SDK project
-npx shadcn@latest add @thegridcn/ui-sdk-nova
+# or, on a UI SDK project (shadcn 4.24+). Use init with the preset URL so
+# style and registries are written — add of a registry:base item does not.
+npx shadcn@latest init https://thegridcn.com/r/ui-sdk-nova.json --force --no-reinstall
 ```
 
 On [thegridcn.com](https://thegridcn.com) and in the [component explorer](https://thegridcn.com/components), pick **Radix UI**, **Base UI**, or **UI SDK**. The CLI command updates, and **Download components.json** gives you a pre-filled file — the same pattern other shadcn registries use.
@@ -53,15 +54,17 @@ On [thegridcn.com](https://thegridcn.com) and in the [component explorer](https:
 
 ### UI SDK
 
-Start from a UI SDK app, then apply the Gridcn preset so `@thegridcn` resolves through `/r/styles/{style}/{name}.json`:
+Start from a UI SDK app (shadcn 4.24.0 or later), then **init** the Gridcn preset URL so `style` and `@thegridcn` are written. `npx shadcn add @thegridcn/ui-sdk-nova` leaves `components.json` unchanged. `--no-reinstall` skips the prompt to replace UI SDK primitives that `init --base ui-sdk` already wrote.
 
 ```bash
 npx shadcn@latest init --base ui-sdk --preset nova
-npx shadcn@latest add @thegridcn/ui-sdk-nova
+npx shadcn@latest init https://thegridcn.com/r/ui-sdk-nova.json --force --no-reinstall
 npx shadcn@latest add @thegridcn/dialog @thegridcn/select @thegridcn/data-card @thegridcn/radar @thegridcn/thegridcn-tabs
 ```
 
 On that style, `@thegridcn/dialog` and `@thegridcn/select` are passthroughs: they depend on the official shadcn items (`dialog`, `select`) and do **not** write Radix copies over `components/ui/dialog.tsx` or `components/ui/select.tsx`. Data-card, radar, and the HUD tabs install as usual.
+
+UI SDK has no `sonner` item. `@thegridcn/sonner` depends on official `toast` instead.
 
 If you register the namespace by hand instead of applying the preset, include `{style}` so UI SDK projects do not fetch the root Radix copies:
 
@@ -88,7 +91,7 @@ Add `@thegridcn` once to your `components.json` and skip typing URLs:
 }
 ```
 
-From then on, every item is a short name away. If you applied a Gridcn preset, this namespace is already registered. UI SDK presets use `/r/styles/{style}/{name}.json` so primitives follow your `style`.
+From then on, every item is a short name away. If you applied a Gridcn preset (`add` for Radix/Base, `init <preset URL> --force` for UI SDK), this namespace is already registered. UI SDK presets use `/r/styles/{style}/{name}.json` so primitives follow your `style`.
 
 ```bash
 # base shadcn component (our version, re-exported)

@@ -1,4 +1,5 @@
 import { getShadcnInstallItems } from "@/lib/registry-name";
+import { SITE_ORIGIN } from "@/lib/site";
 import {
   getComponentsJson,
   getRegistryStyleName,
@@ -40,6 +41,16 @@ export function getPrimitivePreset(primitive: RegistryPrimitive): string {
   return `@thegridcn/${getRegistryStyleName(primitive)}`;
 }
 
+export function getPrimitivePresetInitUrl(
+  primitive: RegistryPrimitive
+): string {
+  return `${SITE_ORIGIN}/r/${getRegistryStyleName(primitive)}.json`;
+}
+
+function shadcnRunnerFromAddPrefix(addPrefix: string): string {
+  return addPrefix.replace(/\s+add\s*$/, "");
+}
+
 export function getPrimitiveMeta(primitive: RegistryPrimitive) {
   return (
     SHADCN_PRIMITIVES.find((item) => item.id === primitive) ??
@@ -52,6 +63,14 @@ export function buildShadcnAddCommand(
   primitive: RegistryPrimitive,
   items: string[] = []
 ): string {
+  if (primitive === "ui-sdk") {
+    const initCommand = `${shadcnRunnerFromAddPrefix(addPrefix)} init ${getPrimitivePresetInitUrl(primitive)} --force --no-reinstall`;
+    if (items.length === 0) {
+      return initCommand;
+    }
+    return `${initCommand} && ${addPrefix} ${items.join(" ")}`;
+  }
+
   const parts = [getPrimitivePreset(primitive), ...items];
   return `${addPrefix} ${parts.join(" ")}`;
 }

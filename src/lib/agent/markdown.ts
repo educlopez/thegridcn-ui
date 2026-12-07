@@ -82,7 +82,7 @@ Apply a Radix, Base UI, or UI SDK preset, or register the namespace in \`compone
 \`\`\`bash
 npx shadcn@latest add @thegridcn/radix-vega
 npx shadcn@latest add @thegridcn/base-vega
-npx shadcn@latest add @thegridcn/ui-sdk-nova
+npx shadcn@latest init ${SITE_ORIGIN}/r/ui-sdk-nova.json --force --no-reinstall
 \`\`\`
 
 \`\`\`json
@@ -93,7 +93,7 @@ npx shadcn@latest add @thegridcn/ui-sdk-nova
 }
 \`\`\`
 
-UI SDK projects should use \`${SITE_ORIGIN}/r/styles/{style}/{name}.json\` (or apply \`@thegridcn/ui-sdk-nova\`).
+UI SDK projects should use \`${SITE_ORIGIN}/r/styles/{style}/{name}.json\` (or \`npx shadcn@latest init ${SITE_ORIGIN}/r/ui-sdk-nova.json --force --no-reinstall\`). Requires shadcn 4.24+.
 
 Then install any component:
 

@@ -8,6 +8,7 @@ import {
   buildComponentInstallCommand,
   buildShadcnAddCommand,
   getPrimitivePreset,
+  getPrimitivePresetInitUrl,
 } from "@/lib/shadcn-primitive";
 import { getComponentsJson } from "@/registry/design-system";
 
@@ -16,8 +17,14 @@ describe("shadcn primitive install commands", () => {
     expect(getPrimitivePreset("radix")).toBe("@thegridcn/radix-vega");
     expect(getPrimitivePreset("base")).toBe("@thegridcn/base-vega");
     expect(getPrimitivePreset("ui-sdk")).toBe("@thegridcn/ui-sdk-nova");
+    expect(getPrimitivePresetInitUrl("ui-sdk")).toBe(
+      "https://thegridcn.com/r/ui-sdk-nova.json"
+    );
     expect(buildShadcnAddCommand("npx shadcn@latest add", "base")).toBe(
       "npx shadcn@latest add @thegridcn/base-vega"
+    );
+    expect(buildShadcnAddCommand("npx shadcn@latest add", "ui-sdk")).toBe(
+      "npx shadcn@latest init https://thegridcn.com/r/ui-sdk-nova.json --force --no-reinstall"
     );
   });
 
@@ -47,6 +54,15 @@ describe("shadcn primitive install commands", () => {
       )
     ).toBe(
       "npx shadcn@latest add @thegridcn/radix-vega @thegridcn/data-card @thegridcn/theme-ares"
+    );
+    expect(
+      buildComponentInstallCommand(
+        "pnpm dlx shadcn@latest add",
+        "ui-sdk",
+        "data-card"
+      )
+    ).toBe(
+      "pnpm dlx shadcn@latest init https://thegridcn.com/r/ui-sdk-nova.json --force --no-reinstall && pnpm dlx shadcn@latest add @thegridcn/data-card"
     );
   });
 

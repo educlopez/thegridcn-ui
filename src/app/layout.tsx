@@ -165,7 +165,7 @@ export default function RootLayout({
                       "@type": "Question",
                       acceptedAnswer: {
                         "@type": "Answer",
-                        text: "Pick Radix UI, Base UI, or UI SDK, then run the generated shadcn command. It applies @thegridcn/radix-vega, @thegridcn/base-vega, or @thegridcn/ui-sdk-nova plus the component. Primitives come from official shadcn; HUD and themes come from The Gridcn. You can also download components.json.",
+                        text: "Pick Radix UI, Base UI, or UI SDK, then run the generated shadcn command. It applies @thegridcn/radix-vega, @thegridcn/base-vega, or init https://thegridcn.com/r/ui-sdk-nova.json --force --no-reinstall plus the component. Primitives come from official shadcn; HUD and themes come from The Gridcn. You can also download components.json.",
                       },
                       name: "How do I install The Gridcn components?",
                     },

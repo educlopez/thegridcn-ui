@@ -34,11 +34,11 @@ Then:
 
 ```bash
 npx shadcn@latest add @thegridcn/radix-vega
-npx shadcn@latest add @thegridcn/ui-sdk-nova
+npx shadcn@latest init https://thegridcn.com/r/ui-sdk-nova.json --force --no-reinstall
 npx shadcn@latest add @thegridcn/radar
 ```
 
-`radix-vega`, `base-vega`, `ui-sdk-nova`, and `ui-sdk-vega` are `registry:base` presets that set `components.json` `style`. Theme CSS and HUD items work with any of them. Root `/r/{name}.json` still ships Radix source for copied `ui/` items. UI SDK presets point `@thegridcn` at `/r/styles/{style}/{name}.json`, where those items are passthroughs that do not overwrite official primitives.
+`radix-vega`, `base-vega`, `ui-sdk-nova`, and `ui-sdk-vega` are `registry:base` presets that set `components.json` `style`. Apply UI SDK presets with `shadcn init <preset URL> --force` (shadcn 4.24+); `add` does not write `style` or `registries`. Theme CSS and HUD items work with any of them. Root `/r/{name}.json` still ships Radix source for copied `ui/` items. UI SDK presets point `@thegridcn` at `/r/styles/{style}/{name}.json`, where those items are passthroughs that do not overwrite official primitives.
 
 Themed payload (merges theme CSS into the registry item):
 

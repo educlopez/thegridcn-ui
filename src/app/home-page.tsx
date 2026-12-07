@@ -991,7 +991,8 @@ export function HomePage() {
                       </code>
                       , or{" "}
                       <code className="rounded bg-primary/10 px-1.5 py-0.5 font-mono text-primary text-xs">
-                        @thegridcn/ui-sdk-nova
+                        init https://thegridcn.com/r/ui-sdk-nova.json --force
+                        --no-reinstall
                       </code>{" "}
                       and the component. You can also download{" "}
                       <code className="rounded bg-primary/10 px-1.5 py-0.5 font-mono text-primary text-xs">

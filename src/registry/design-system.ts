@@ -5,7 +5,7 @@
  * This registry ships `registry:base` presets so consumers can configure
  * Radix (`radix-vega`), Base UI (`base-vega`), or UI SDK (`ui-sdk-nova`,
  * `ui-sdk-vega`). Vega is the New York look this project already uses.
- * Nova is the official UI SDK default (`init --base ui-sdk --preset nova`).
+ * UI SDK ships Nova and Vega (`init --base ui-sdk --preset nova` or `--preset vega`).
  *
  * Themes and HUD components are CSS-based and work with any of those bases.
  * Copied `src/components/ui` items still import `@radix-ui/*` at the root
