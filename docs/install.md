@@ -38,12 +38,21 @@ shadcn stores the primitive library in `components.json` `style` as `{library}-{
 A project can only have one of those values. Apply the matching preset and it writes `style`, aliases, fonts (Rajdhani, Orbitron, Geist Mono), and the `@thegridcn` registry URL:
 
 ```bash
-npx shadcn@latest add @thegridcn/radix-vega
+npx shadcn@latest add \
+  @thegridcn/radix-vega
 # or
-npx shadcn@latest add @thegridcn/base-vega
-# or, on a UI SDK project (shadcn 4.24+). Use init with the preset URL so
-# style and registries are written — add of a registry:base item does not.
-npx shadcn@latest init https://thegridcn.com/r/ui-sdk-nova.json --force --no-reinstall
+npx shadcn@latest add \
+  @thegridcn/base-vega
+# or, on a UI SDK project
+# (shadcn 4.24+). Use init
+# with the preset URL so
+# style and registries are
+# written — add of a
+# registry:base item does not.
+npx shadcn@latest init \
+  https://thegridcn.com/r/\
+ui-sdk-nova.json \
+  --force --no-reinstall
 ```
 
 On [thegridcn.com](https://thegridcn.com) and in the [component explorer](https://thegridcn.com/components), pick **Radix UI**, **Base UI**, or **UI SDK**. The CLI command updates, and **Download components.json** gives you a pre-filled file — the same pattern other shadcn registries use.
