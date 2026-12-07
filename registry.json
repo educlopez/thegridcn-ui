@@ -1741,6 +1741,84 @@
         "@thegridcn/font-orbitron",
         "@thegridcn/font-geist-mono"
       ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "ui-sdk-nova",
+      "type": "registry:base",
+      "title": "The Gridcn (UI SDK / Nova)",
+      "description": "The Gridcn on UI SDK with Nova style, aliases, fonts, and a style-aware @thegridcn registry URL.",
+      "docs": "Configures components.json for UI SDK + Nova (shadcn init --base ui-sdk --preset nova).\n\nRegisters the @thegridcn namespace at /r/styles/{style}/{name}.json and installs Rajdhani, Orbitron, and Geist Mono.\n\nDialog, Select, and other ui/ primitives are passthroughs: they depend on the official shadcn item for your style and do not overwrite components/ui. HUD, radar, data-card, and theme CSS layer on top of @ui-sdk/react.",
+      "extends": "none",
+      "config": {
+        "aliases": {
+          "components": "@/components",
+          "hooks": "@/hooks",
+          "lib": "@/lib",
+          "ui": "@/components/ui",
+          "utils": "@/lib/utils"
+        },
+        "iconLibrary": "lucide",
+        "menuAccent": "subtle",
+        "menuColor": "default",
+        "registries": {
+          "@thegridcn": "https://thegridcn.com/r/styles/{style}/{name}.json"
+        },
+        "rsc": true,
+        "rtl": false,
+        "style": "ui-sdk-nova",
+        "tailwind": {
+          "baseColor": "neutral",
+          "css": "src/app/globals.css",
+          "cssVariables": true,
+          "prefix": ""
+        },
+        "tsx": true
+      },
+      "registryDependencies": [
+        "@thegridcn/font-rajdhani",
+        "@thegridcn/font-orbitron",
+        "@thegridcn/font-geist-mono"
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "ui-sdk-vega",
+      "type": "registry:base",
+      "title": "The Gridcn (UI SDK / Vega)",
+      "description": "The Gridcn on UI SDK with Vega (New York) style, aliases, fonts, and a style-aware @thegridcn registry URL.",
+      "docs": "Configures components.json for UI SDK + Vega (the New York look, same visual language as radix-vega / base-vega).\n\nRegisters the @thegridcn namespace at /r/styles/{style}/{name}.json and installs Rajdhani, Orbitron, and Geist Mono.\n\nSame passthrough rules as ui-sdk-nova: copied ui/ items do not write Radix source over UI SDK primitives.",
+      "extends": "none",
+      "config": {
+        "aliases": {
+          "components": "@/components",
+          "hooks": "@/hooks",
+          "lib": "@/lib",
+          "ui": "@/components/ui",
+          "utils": "@/lib/utils"
+        },
+        "iconLibrary": "lucide",
+        "menuAccent": "subtle",
+        "menuColor": "default",
+        "registries": {
+          "@thegridcn": "https://thegridcn.com/r/styles/{style}/{name}.json"
+        },
+        "rsc": true,
+        "rtl": false,
+        "style": "ui-sdk-vega",
+        "tailwind": {
+          "baseColor": "neutral",
+          "css": "src/app/globals.css",
+          "cssVariables": true,
+          "prefix": ""
+        },
+        "tsx": true
+      },
+      "registryDependencies": [
+        "@thegridcn/font-rajdhani",
+        "@thegridcn/font-orbitron",
+        "@thegridcn/font-geist-mono"
+      ]
     }
   ]
 }

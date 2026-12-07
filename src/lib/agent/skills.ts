@@ -38,18 +38,19 @@ The Gridcn is a Tron-inspired shadcn/ui theme and component registry. Components
 
 - A React project that shadcn/ui supports (Next.js, Vite, Remix, Astro).
 - Tailwind CSS 4 recommended.
-- \`components.json\` from \`npx shadcn@latest init\` (Radix or Base UI, Vega style).
+- \`components.json\` from \`npx shadcn@latest init\` (Radix, Base UI, or UI SDK).
 
-## Configure Radix or Base UI
+## Configure Radix, Base UI, or UI SDK
 
-shadcn 4.18 uses \`style: "radix-vega"\` or \`style: "base-vega"\` in \`components.json\`. Apply a Gridcn preset (also registers \`@thegridcn\` and Tron fonts):
+shadcn uses \`style: "radix-vega"\`, \`style: "base-vega"\`, or \`style: "ui-sdk-nova"\` in \`components.json\`. Apply a Gridcn preset (also registers \`@thegridcn\` and Tron fonts). UI SDK needs shadcn 4.24+ and \`init <preset URL> --force\` — \`add\` of a registry:base item does not write style or registries:
 
 \`\`\`bash
 npx shadcn@latest add @thegridcn/radix-vega
 npx shadcn@latest add @thegridcn/base-vega
+npx shadcn@latest init https://thegridcn.com/r/ui-sdk-nova.json --force --no-reinstall
 \`\`\`
 
-This site uses Radix. Theme CSS and HUD components work with either primitive. \`@thegridcn/button\` and other \`ui/\` items still copy Radix source — Base UI apps should keep their own primitives for those.
+This site uses Radix. Theme CSS and HUD components work with any of those bases. \`@thegridcn/button\` at the root registry URL still copies Radix source — Base UI apps should keep their own primitives for those. UI SDK apps must init the Gridcn preset URL so Dialog/Select stay official \`@ui-sdk/react\` files.
 
 ## Register the namespace
 
@@ -59,6 +60,16 @@ If you skipped the preset, add this to the project's \`components.json\`:
 {
   "registries": {
     "@thegridcn": "https://thegridcn.com/r/{name}.json"
+  }
+}
+\`\`\`
+
+On UI SDK (\`style: "ui-sdk-nova"\`), use the style-aware URL instead:
+
+\`\`\`json
+{
+  "registries": {
+    "@thegridcn": "https://thegridcn.com/r/styles/{style}/{name}.json"
   }
 }
 \`\`\`

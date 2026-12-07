@@ -1,6 +1,6 @@
 import { execFileSync } from "node:child_process";
 
-const GIT_DATE = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}[+-]\d{2}:\d{2}$/;
+const GIT_DATE = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:Z|[+-]\d{2}:\d{2})$/;
 
 /** The changelog is built from git log starting at HEAD, even in a shallow clone. */
 export function getChangelogLastModified(

@@ -18,34 +18,97 @@ A project that shadcn/ui can write into:
 npx shadcn@latest init
 ```
 
-Pick **Radix UI** or **Base UI**, then the **Vega** style (Vega is the New York look this registry uses). Base color: `neutral`. CSS variables: yes.
+Pick **Radix UI**, **Base UI**, or **UI SDK**, then a style (Vega is the New York look this registry uses). UI SDK support needs **shadcn 4.24.0 or later**. Base color: `neutral`. CSS variables: yes.
 
-Or skip the prompts and apply a Gridcn `registry:base` preset — see [Radix UI and Base UI](#radix-ui-and-base-ui).
+Or skip the prompts and apply a Gridcn `registry:base` preset — see [Radix UI, Base UI, and UI SDK](#radix-ui-base-ui-and-ui-sdk).
 
 ---
 
-## Radix UI and Base UI
+## Radix UI, Base UI, and UI SDK
 
-shadcn 4.18 stores the primitive library in `components.json` `style` as `{library}-{style}`. Vega is this registry's look (the old `new-york` style):
+shadcn stores the primitive library in `components.json` `style` as `{library}-{style}`. Vega is this registry’s look (the old `new-york` style). UI SDK ships Nova and Vega (`npx shadcn@latest init --base ui-sdk --preset nova` or `--preset vega`). Requires shadcn 4.24.0 or later.
 
 | `style` | Primitive library | Preset |
 | --- | --- | --- |
 | `radix-vega` | Radix UI (this site) | `@thegridcn/radix-vega` |
 | `base-vega` | Base UI | `@thegridcn/base-vega` |
+| `ui-sdk-nova` | UI SDK (`@ui-sdk/*`) | `@thegridcn/ui-sdk-nova` |
+| `ui-sdk-vega` | UI SDK, Vega look | `@thegridcn/ui-sdk-vega` |
 
 A project can only have one of those values. Apply the matching preset and it writes `style`, aliases, fonts (Rajdhani, Orbitron, Geist Mono), and the `@thegridcn` registry URL:
 
 ```bash
-npx shadcn@latest add @thegridcn/radix-vega
+npx shadcn@latest add \
+  @thegridcn/radix-vega
 # or
-npx shadcn@latest add @thegridcn/base-vega
+npx shadcn@latest add \
+  @thegridcn/base-vega
+# or, on a UI SDK project
+# (shadcn 4.24+). Use init
+# with the preset URL so
+# style and registries are
+# written — add of a
+# registry:base item does not.
+npx shadcn@latest init \
+  https://thegridcn.com/r/\
+ui-sdk-nova.json \
+  --force --no-reinstall
 ```
 
-On [thegridcn.com](https://thegridcn.com) and in the [component explorer](https://thegridcn.com/components), pick **Radix UI** or **Base UI**. The CLI command updates, and **Download components.json** gives you a pre-filled file — the same pattern other shadcn registries use.
+On [thegridcn.com](https://thegridcn.com) and in the [component explorer](https://thegridcn.com/components), pick **Radix UI**, **Base UI**, or **UI SDK**. The CLI command updates, and **Download components.json** gives you a pre-filled file — the same pattern other shadcn registries use.
 
-**Works with either primitive:** theme CSS (`theme-ares`, …), intensity styles, and HUD / thegridcn components that are CSS-based. Button, Dialog, and other primitives install from official shadcn using your `style`.
+**Works with any of those bases:** theme CSS (`theme-ares`, …), intensity styles, and HUD / thegridcn components that are CSS-based. Button, Dialog, and other primitives install from official shadcn using your `style`.
 
-**This site's own `ui/` copies** still import `@radix-ui/*` (the showcase runs on Radix). `@thegridcn/button` is that Radix source. Base UI apps should install `button` from shadcn after `base-vega`, not `@thegridcn/button`.
+**This site's own `ui/` copies** still import `@radix-ui/*` (the showcase runs on Radix). `@thegridcn/button` at the root registry URL is that Radix source. Base UI apps should install `button` from shadcn after `base-vega`, not `@thegridcn/button`.
+
+### UI SDK
+
+Start from a UI SDK app (shadcn 4.24.0 or later), then **init** the Gridcn preset URL so `style` and `@thegridcn` are written. `npx shadcn add @thegridcn/ui-sdk-nova` leaves `components.json` unchanged. `--no-reinstall` skips the prompt to replace UI SDK primitives that `init --base ui-sdk` already wrote.
+
+The command the site generates assumes that starting point: a UI SDK app, then this `init` URL.
+
+`init --force` on an existing UI SDK project overwrites `style`, `baseColor`, and fonts with the Gridcn preset.
+
+```bash
+npx shadcn@latest init \
+  --base ui-sdk --preset nova
+npx shadcn@latest init \
+  https://thegridcn.com/r/\
+ui-sdk-nova.json \
+  --force --no-reinstall
+npx shadcn@latest add \
+  @thegridcn/dialog \
+  @thegridcn/select \
+  @thegridcn/data-card \
+  @thegridcn/radar \
+  @thegridcn/thegridcn-tabs
+```
+
+Vega instead of Nova:
+
+```bash
+npx shadcn@latest init \
+  --base ui-sdk --preset vega
+npx shadcn@latest init \
+  https://thegridcn.com/r/\
+ui-sdk-vega.json \
+  --force --no-reinstall
+```
+
+On that style, `@thegridcn/dialog` and `@thegridcn/select` are passthroughs: they depend on the official shadcn items (`dialog`, `select`) and do **not** write Radix copies over `components/ui/dialog.tsx` or `components/ui/select.tsx`. Data-card, radar, and the HUD tabs install as usual.
+
+UI SDK has no `sonner` item. `@thegridcn/sonner` depends on official `toast` instead.
+
+If you register the namespace by hand instead of applying the preset, include `{style}` so UI SDK projects do not fetch the root Radix copies:
+
+```json
+{
+  "style": "ui-sdk-nova",
+  "registries": {
+    "@thegridcn": "https://thegridcn.com/r/styles/{style}/{name}.json"
+  }
+}
+```
 
 ---
 
@@ -61,7 +124,7 @@ Add `@thegridcn` once to your `components.json` and skip typing URLs:
 }
 ```
 
-From then on, every item is a short name away. If you applied `@thegridcn/radix-vega` or `@thegridcn/base-vega`, this namespace is already registered.
+From then on, every item is a short name away. If you applied a Gridcn preset (`add` for Radix/Base, `init <preset URL> --force` for UI SDK), this namespace is already registered. UI SDK presets use `/r/styles/{style}/{name}.json` so primitives follow your `style`.
 
 ```bash
 # base shadcn component (our version, re-exported)
@@ -154,7 +217,7 @@ curl -sL https://raw.githubusercontent.com/educlopez/thegridcn-ui/main/registry.
 Install a button, a Tron data card, the Ares theme, then render it.
 
 ```bash
-# 1. init shadcn if you haven't (Radix or Base UI, Vega style)
+# 1. init shadcn if you haven't (Radix, Base UI, or UI SDK)
 npx shadcn@latest init
 
 # 2. apply a Gridcn base (registers @thegridcn + fonts)
@@ -248,7 +311,8 @@ Verified working:
 - Single-file `registry:component` items (base + tron).
 - Items with `dependencies` (npm) and `registryDependencies` (sibling items).
 - `registry:style` theme items.
-- `registry:base` presets (`radix-vega`, `base-vega`) and `registry:font` items.
+- `registry:base` presets (`radix-vega`, `base-vega`, `ui-sdk-nova`, `ui-sdk-vega`) and `registry:font` items.
+- UI SDK style payloads at `/r/styles/{style}/{name}.json` that leave official `components/ui` primitives in place.
 
 Known limitations:
 

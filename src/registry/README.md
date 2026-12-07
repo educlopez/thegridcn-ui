@@ -9,7 +9,7 @@ The registry system provides:
 - **Dependency tracking**: Automatically detects component dependencies
 - **Registry index**: Generates a TypeScript registry index for programmatic access
 - **shadcn UI compatibility**: Generates `registry.json` for `shadcn build`
-- **Radix and Base UI presets**: `src/registry/design-system.ts` ships `registry:base` (`radix-vega`, `base-vega`) and Tron `registry:font` items. `pnpm registry:update` merges them into `registry.json`.
+- **Radix, Base UI, and UI SDK presets**: `src/registry/design-system.ts` ships `registry:base` (`radix-vega`, `base-vega`, `ui-sdk-nova`, `ui-sdk-vega`) and Tron `registry:font` items. `pnpm registry:update` merges them into `registry.json`. `pnpm registry:build` also writes `public/r/styles/{style}/{name}.json` so UI SDK projects do not receive Radix copies of `dialog` / `select`. Apply UI SDK presets with `shadcn init <preset URL> --force` (4.24+).
 
 ## Usage
 

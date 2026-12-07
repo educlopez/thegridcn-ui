@@ -165,7 +165,7 @@ export default function RootLayout({
                       "@type": "Question",
                       acceptedAnswer: {
                         "@type": "Answer",
-                        text: "Pick Radix UI or Base UI, then run the generated shadcn command. It applies @thegridcn/radix-vega or @thegridcn/base-vega plus the component. Primitives come from official shadcn; HUD and themes come from The Gridcn. You can also download components.json.",
+                        text: "Pick Radix UI, Base UI, or UI SDK, then run the generated shadcn command. It applies @thegridcn/radix-vega, @thegridcn/base-vega, or init https://thegridcn.com/r/ui-sdk-nova.json --force --no-reinstall plus the component. Primitives come from official shadcn; HUD and themes come from The Gridcn. You can also download components.json.",
                       },
                       name: "How do I install The Gridcn components?",
                     },
@@ -181,9 +181,9 @@ export default function RootLayout({
                       "@type": "Question",
                       acceptedAnswer: {
                         "@type": "Answer",
-                        text: "Choose Radix UI or Base UI the same way other shadcn registries do: one style value in components.json (radix-vega or base-vega). Button, Dialog, and other primitives install from official shadcn using that style. Gridcn HUD, themes, and 3D components layer on top.",
+                        text: "Choose Radix UI, Base UI, or UI SDK the same way other shadcn registries do: one style value in components.json (radix-vega, base-vega, or ui-sdk-nova). Button, Dialog, and other primitives install from official shadcn using that style. On UI SDK, Gridcn does not overwrite those files. Gridcn HUD, themes, and 3D components layer on top.",
                       },
-                      name: "Radix UI or Base UI?",
+                      name: "Radix UI, Base UI, or UI SDK?",
                     },
                     {
                       "@type": "Question",

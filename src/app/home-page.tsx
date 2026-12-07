@@ -979,15 +979,20 @@ export function HomePage() {
                       How do I install The Gridcn components?
                     </AccordionTrigger>
                     <AccordionContent className="text-foreground/80">
-                      Pick Radix UI or Base UI in the terminal (or the
+                      Pick Radix UI, Base UI, or UI SDK in the terminal (or the
                       components explorer), then run the generated command. It
                       applies{" "}
                       <code className="rounded bg-primary/10 px-1.5 py-0.5 font-mono text-primary text-xs">
                         @thegridcn/radix-vega
-                      </code>{" "}
-                      or{" "}
+                      </code>
+                      ,{" "}
                       <code className="rounded bg-primary/10 px-1.5 py-0.5 font-mono text-primary text-xs">
                         @thegridcn/base-vega
+                      </code>
+                      , or{" "}
+                      <code className="rounded bg-primary/10 px-1.5 py-0.5 font-mono text-primary text-xs">
+                        init https://thegridcn.com/r/ui-sdk-nova.json --force
+                        --no-reinstall
                       </code>{" "}
                       and the component. You can also download{" "}
                       <code className="rounded bg-primary/10 px-1.5 py-0.5 font-mono text-primary text-xs">
@@ -1003,7 +1008,7 @@ export function HomePage() {
                     className="border-primary/20"
                   >
                     <AccordionTrigger className="font-display text-foreground text-sm tracking-wider hover:text-primary hover:no-underline">
-                      Radix UI or Base UI?
+                      Radix UI, Base UI, or UI SDK?
                     </AccordionTrigger>
                     <AccordionContent className="text-foreground/80">
                       Same model as other shadcn registries: one{" "}
@@ -1017,14 +1022,19 @@ export function HomePage() {
                       .{" "}
                       <code className="rounded bg-primary/10 px-1.5 py-0.5 font-mono text-primary text-xs">
                         radix-vega
-                      </code>{" "}
-                      or{" "}
+                      </code>
+                      ,{" "}
                       <code className="rounded bg-primary/10 px-1.5 py-0.5 font-mono text-primary text-xs">
                         base-vega
                       </code>
+                      , or{" "}
+                      <code className="rounded bg-primary/10 px-1.5 py-0.5 font-mono text-primary text-xs">
+                        ui-sdk-nova
+                      </code>
                       . Button, Dialog, and other primitives install from
-                      official shadcn using that style. Gridcn HUD, themes, and
-                      3D components layer on top of whichever library you chose.
+                      official shadcn using that style. On UI SDK, Gridcn does
+                      not overwrite those files. Gridcn HUD, themes, and 3D
+                      components layer on top of whichever library you chose.
                     </AccordionContent>
                   </AccordionItem>
 

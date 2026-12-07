@@ -221,9 +221,9 @@ export function Customizer({ isMobile = false }: CustomizerProps) {
           Download components.json
         </button>
         <p className="mt-2 font-mono text-[8px] text-foreground/60 leading-relaxed">
-          Same pattern as other shadcn registries: pick Radix or Base UI, then
-          install. Primitives follow your style; Gridcn HUD and themes layer on
-          top.
+          Same pattern as other shadcn registries: pick Radix, Base UI, or UI
+          SDK, then install. Primitives follow your style; Gridcn HUD and themes
+          layer on top.
         </p>
       </div>
 

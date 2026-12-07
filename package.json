@@ -16,7 +16,7 @@
     "test:run": "vitest run",
     "test:coverage": "vitest run --coverage",
     "registry:update": "tsx scripts/update-registry.ts",
-    "registry:build": "shadcn build && tsx scripts/enhance-registry-files.ts && tsx scripts/build-registry-styles.ts",
+    "registry:build": "shadcn build && tsx scripts/enhance-registry-files.ts && tsx scripts/build-registry-styles.ts && tsx scripts/build-registry-style-variants.ts",
     "tokens:build": "node scripts/export-tokens.mjs"
   },
   "dependencies": {
