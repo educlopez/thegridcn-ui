@@ -146,7 +146,7 @@ export function ModalButton({
     <button
       type="button"
       className={cn(
-        "rounded border px-4 py-1.5 font-mono text-[10px] uppercase tracking-widest transition-all",
+        "rounded border px-4 py-1.5 font-mono text-[10px] uppercase tracking-widest transition-[color,background-color,border-color,box-shadow,opacity]",
         variant === "default" &&
           "border-primary/20 text-foreground/50 hover:bg-primary/5 hover:text-foreground/70",
         variant === "primary" &&

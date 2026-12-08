@@ -87,7 +87,7 @@ export function Changelog({
             <div
               key={i}
               className={cn(
-                "relative flex gap-4 pb-6 transition-all duration-400",
+                "relative flex gap-4 pb-6 transition-[transform,opacity] duration-400",
                 i <= revealedIdx
                   ? "translate-y-0 opacity-100"
                   : "translate-y-2 opacity-0"

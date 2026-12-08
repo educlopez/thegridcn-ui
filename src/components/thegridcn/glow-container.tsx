@@ -26,7 +26,7 @@ export function GlowContainer({
   return (
     <div
       className={cn(
-        "rounded-lg border border-border bg-card p-4 transition-all duration-300",
+        "rounded-lg border border-border bg-card p-4 transition-[color,background-color,border-color,box-shadow,opacity] duration-300",
         hover && "hover:glow-border",
         pulse && "glow-pulse",
         !(hover || pulse) && glowClass,

@@ -55,7 +55,7 @@ function DiamondIcon({
       height={dim}
       viewBox="0 0 16 16"
       className={cn(
-        "transition-all duration-300",
+        "transition-[color,filter] duration-300",
         filled ? cn(color, glow) : "text-foreground/15"
       )}
     >
@@ -118,7 +118,7 @@ export function Rating({
           <span
             key={i}
             className={cn(
-              "transition-all duration-200",
+              "transition-[transform,opacity] duration-200",
               i <= revealedIdx ? "scale-100 opacity-100" : "scale-50 opacity-0"
             )}
           >

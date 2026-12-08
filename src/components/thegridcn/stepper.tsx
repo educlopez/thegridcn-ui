@@ -65,7 +65,7 @@ export function Stepper({
                 {/* Step circle */}
                 <div
                   className={cn(
-                    "relative z-10 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border-2 font-bold font-mono text-xs transition-all duration-500",
+                    "relative z-10 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border-2 font-bold font-mono text-xs transition-[color,background-color,border-color,box-shadow,opacity] duration-500",
                     isCompleted &&
                       "border-green-500 bg-green-500/20 text-green-500",
                     isActive &&

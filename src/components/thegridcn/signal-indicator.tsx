@@ -102,7 +102,7 @@ export function SignalIndicator({
             <div
               key={i}
               className={cn(
-                "w-1.5 rounded-t-sm transition-all duration-200",
+                "w-1.5 rounded-t-sm transition-colors duration-200",
                 filled ? colors.bar : "bg-foreground/15"
               )}
               style={{ height: barHeight }}
