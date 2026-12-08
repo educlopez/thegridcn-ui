@@ -5,6 +5,14 @@ import { SoundPad } from "@/components/thegridcn/sound-pad";
 import { SoundSequence } from "@/components/thegridcn/sound-sequence";
 import { playGridSound, setGridSoundEnabled } from "@/lib/grid-sounds";
 
+function stubStorage() {
+  const entries = new Map();
+  vi.stubGlobal("localStorage", {
+    getItem: (key: string) => entries.get(key) ?? null,
+    setItem: (key: string, value: string) => entries.set(key, value),
+  });
+}
+
 afterEach(() => {
   cleanup();
   setGridSoundEnabled(false);
@@ -28,6 +36,8 @@ describe("Grid Sounds", () => {
   });
 
   it("invalidates deferred cues on cross-tab mute without a mounted hook", async () => {
+    stubStorage();
+    setGridSoundEnabled(false);
     let finishResume: () => void = () => {
       throw new Error("Expected resume to be pending");
     };
@@ -49,6 +59,7 @@ describe("Grid Sounds", () => {
     });
     setGridSoundEnabled(true);
     playGridSound("confirm");
+    window.localStorage.setItem("thegridcn-sound-enabled", "off");
     window.dispatchEvent(
       new StorageEvent("storage", {
         key: "thegridcn-sound-enabled",
@@ -65,12 +76,25 @@ describe("Grid Sounds", () => {
     audio.state = "closed";
   });
 
+  it("does not revert a newer mute when a queued enable event arrives", () => {
+    stubStorage();
+    setGridSoundEnabled(false);
+    render(<SoundToggle />);
+    window.dispatchEvent(
+      new StorageEvent("storage", {
+        key: "thegridcn-sound-enabled",
+        newValue: "on",
+      })
+    );
+    expect(window.localStorage.getItem("thegridcn-sound-enabled")).toBe("off");
+    expect(screen.getByRole("button", { name: "Demo sound" })).toHaveAttribute(
+      "aria-pressed",
+      "false"
+    );
+  });
+
   it("does not create an audio context before the user opts in", () => {
-    const entries = new Map();
-    vi.stubGlobal("localStorage", {
-      getItem: (key: string) => entries.get(key) ?? null,
-      setItem: (key: string, value: string) => entries.set(key, value),
-    });
+    stubStorage();
     const create = vi.fn(function makeAudioContext() {
       throw new Error("Audio unavailable in this test");
     });

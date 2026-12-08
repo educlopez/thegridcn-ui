@@ -139,13 +139,13 @@ function readPreference() {
   try {
     return window.localStorage.getItem(STORAGE_KEY) === "on";
   } catch {
-    return false;
+    // Keep the in-page preference when storage is unavailable.
   }
 }
 
 function isEnabled() {
   // Keep this read-only for useSyncExternalStore's snapshot.
-  return enabled ?? readPreference();
+  return enabled ?? readPreference() ?? false;
 }
 
 function silence() {
@@ -169,8 +169,17 @@ function syncPreference(event: StorageEvent) {
   if (event.key !== STORAGE_KEY && event.key !== null) {
     return;
   }
-  enabled = event.key === null ? readPreference() : event.newValue === "on";
-  if (!enabled) {
+  const stored = readPreference();
+  if (
+    stored === undefined ||
+    (event.storageArea && event.storageArea !== window.localStorage)
+  ) {
+    return;
+  }
+  enabled = stored;
+  // A queued event can describe an older write. Reconcile with current storage,
+  // but invalidate pending cues if an intervening mute or clear did occur.
+  if (!stored || event.newValue !== "on") {
     silence();
   }
   notify();

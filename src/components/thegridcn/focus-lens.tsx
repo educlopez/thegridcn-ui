@@ -40,6 +40,7 @@ export interface FocusLensProps extends HTMLAttributes<HTMLDivElement> {
   radius?: number;
   sound?: GridSound | false;
   variant?: "glass" | "contrast";
+  /** Canvas lens magnification; DOM inspection uses a fixed 1.2x zoom. */
   zoom?: number;
 }
 
