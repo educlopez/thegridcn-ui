@@ -166,7 +166,7 @@ export function CommandMenu({
             onChange={(e) => setQuery(e.target.value)}
             onKeyDown={handleKeyDown}
             placeholder={placeholder}
-            className="w-full bg-transparent py-3 pr-4 pl-10 font-mono text-foreground text-sm outline-none placeholder:text-foreground/25 focus-visible:bg-primary/5"
+            className="w-full bg-transparent py-3 pr-4 pl-10 font-mono text-foreground text-sm outline-none placeholder:text-foreground/25 focus-visible:bg-primary/5 focus-visible:outline-2 focus-visible:outline-transparent"
           />
         </div>
 

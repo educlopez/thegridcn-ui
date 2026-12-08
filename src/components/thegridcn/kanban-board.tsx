@@ -216,7 +216,7 @@ export function KanbanBoard({
                     }
                   }}
                   className={cn(
-                    "group relative cursor-grab rounded border border-primary/15 bg-card/80 p-3 transition-[color,background-color,border-color,box-shadow,opacity,transform] active:cursor-grabbing",
+                    "group relative cursor-grab rounded border border-primary/15 bg-card/80 p-3 transition-[color,background-color,border-color,box-shadow,opacity,transform,scale] active:cursor-grabbing",
                     "hover:border-primary/30 hover:shadow-[0_0_8px_rgba(var(--primary-rgb,0,180,255),0.06)]",
                     dragging?.cardId === card.id && "scale-95 opacity-40",
                     overCard === card.id &&

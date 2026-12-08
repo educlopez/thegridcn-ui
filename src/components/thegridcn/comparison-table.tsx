@@ -81,7 +81,7 @@ export function ComparisonTable({
               <tr
                 key={ri}
                 className={cn(
-                  "transition-[transform,opacity,background-color] duration-300",
+                  "transition-[transform,translate,opacity,background-color] duration-300",
                   ri <= revealedRow ? "opacity-100" : "translate-y-1 opacity-0",
                   ri % 2 === 0 ? "bg-transparent" : "bg-foreground/[0.02]"
                 )}

@@ -118,7 +118,7 @@ export function Rating({
           <span
             key={i}
             className={cn(
-              "transition-[transform,opacity] duration-200",
+              "transition-[transform,scale,opacity] duration-200",
               i <= revealedIdx ? "scale-100 opacity-100" : "scale-50 opacity-0"
             )}
           >
