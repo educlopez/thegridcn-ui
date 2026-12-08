@@ -258,36 +258,42 @@ export function ItemExplorer({
       )}
 
       {/* Search input */}
-      <div className="relative mb-3">
-        <SearchIcon className="pointer-events-none absolute top-1/2 left-2.5 h-3.5 w-3.5 -translate-y-1/2 text-foreground/30" />
-        <input
-          ref={inputRef}
-          type="text"
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          placeholder="Search components..."
-          className={cn(
-            "w-full rounded border bg-background/50 py-1.5 pr-8 pl-8 font-mono text-foreground text-xs placeholder:text-foreground/30",
-            "outline-none transition-colors",
-            "border-primary/20 focus:border-primary/50 focus:bg-background/80"
+      <div className="sticky top-0 z-10 -mx-4 bg-panel px-4 pt-2 pb-3">
+        <div className="relative">
+          <SearchIcon
+            aria-hidden="true"
+            className="pointer-events-none absolute top-1/2 left-2.5 h-3.5 w-3.5 -translate-y-1/2 text-foreground/80"
+          />
+          <input
+            aria-label="Search components"
+            ref={inputRef}
+            type="text"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Search components..."
+            className={cn(
+              "w-full rounded border border-foreground/50 bg-background py-1.5 pr-8 pl-8 font-mono text-foreground text-xs placeholder:text-foreground/80",
+              "transition-colors hover:border-foreground/70 focus-visible:outline-2 focus-visible:outline-foreground focus-visible:outline-offset-2"
+            )}
+          />
+          {query ? (
+            <button
+              aria-label="Clear component search"
+              type="button"
+              onClick={() => {
+                setQuery("");
+                inputRef.current?.focus();
+              }}
+              className="absolute top-1/2 right-1 grid size-6 -translate-y-1/2 place-items-center rounded text-foreground/80 hover:bg-primary/15 hover:text-foreground focus-visible:outline-2 focus-visible:outline-foreground"
+            >
+              <XIcon aria-hidden="true" className="h-3.5 w-3.5" />
+            </button>
+          ) : (
+            <kbd className="pointer-events-none absolute top-1/2 right-2 -translate-y-1/2 rounded border border-foreground/30 px-1 font-mono text-[9px] text-foreground/80">
+              /
+            </kbd>
           )}
-        />
-        {query ? (
-          <button
-            type="button"
-            onClick={() => {
-              setQuery("");
-              inputRef.current?.focus();
-            }}
-            className="absolute top-1/2 right-2 -translate-y-1/2 text-foreground/30 hover:text-foreground/60"
-          >
-            <XIcon className="h-3.5 w-3.5" />
-          </button>
-        ) : (
-          <kbd className="pointer-events-none absolute top-1/2 right-2 -translate-y-1/2 rounded border border-primary/20 bg-primary/5 px-1 font-mono text-[9px] text-foreground/30">
-            /
-          </kbd>
-        )}
+        </div>
       </div>
 
       {/* Result count when searching */}

@@ -127,6 +127,7 @@ export function TronHeader({ navItems }: TronHeaderProps) {
     { href: "/effects", label: "EFFECTS" },
     { href: "/sounds", label: "SOUNDS" },
     { href: "/templates", label: "TEMPLATES" },
+    { href: "/docs/shadcn-grid", label: "DOCS" },
     { href: "/game", label: "GAME" },
   ];
 

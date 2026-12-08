@@ -1,17 +1,14 @@
 "use client";
 
-import { ArrowRight, List, Settings, X } from "lucide-react";
+import { List, Settings, X } from "lucide-react";
 import dynamic from "next/dynamic";
-import Link from "next/link";
 import * as React from "react";
 import {
   Customizer,
   ItemExplorer,
   Preview,
 } from "@/components/components-page";
-import { TheGridcnLogo, TronHeader } from "@/components/layout";
-import { SoundToggle } from "@/components/sounds/sound-toggle";
-import { UplinkHeader } from "@/components/thegridcn";
+import { TronHeader } from "@/components/layout";
 import { type ComponentItem, getComponentById } from "@/lib/component-data";
 import { cn } from "@/lib/utils";
 
@@ -75,7 +72,7 @@ export default function ComponentsPage() {
     : null;
 
   return (
-    <div className="relative min-h-screen bg-background">
+    <div className="relative flex min-h-screen flex-col bg-background xl:[@media(min-height:640px)]:h-dvh xl:[@media(min-height:640px)]:min-h-0">
       {/* 3D Background */}
       <div className="fixed inset-0 z-0">
         <Grid3D
@@ -88,57 +85,6 @@ export default function ComponentsPage() {
 
       {/* Header */}
       <TronHeader />
-
-      {/* Uplink header bar */}
-      <div className="relative z-10">
-        <UplinkHeader
-          leftText="UPLINK: COMPONENT DATABASE CHANNEL 01"
-          rightText="REGISTRY ACCESS: FULL - 50+ MODULES LOADED"
-        />
-      </div>
-
-      {/* Templates CTA Banner */}
-      <div className="relative z-10 border-primary/20 border-b bg-card/60 backdrop-blur-sm">
-        <div className="container mx-auto flex flex-col items-center justify-between gap-3 px-4 py-3 sm:flex-row">
-          <div className="flex items-center gap-3">
-            <div className="hidden h-1.5 w-1.5 animate-pulse bg-primary sm:block" />
-            <div className="flex flex-col gap-1 text-center sm:text-left">
-              <p className="font-mono text-[11px] text-foreground/80 tracking-wider">
-                <span className="text-primary">NEW:</span> See these components
-                in action with our{" "}
-                <span className="text-foreground">Dashboard</span> and{" "}
-                <span className="text-foreground">Landing Page</span> templates
-              </p>
-              <p className="font-mono text-[11px] text-foreground/80 tracking-wider">
-                Building a{" "}
-                <Link
-                  href="/docs/shadcn-grid"
-                  className="text-primary underline underline-offset-2"
-                >
-                  shadcn grid
-                </Link>
-                ? These modules drop into the layout.
-              </p>
-            </div>
-          </div>
-          <div className="flex flex-wrap items-center justify-center gap-2">
-            <SoundToggle />
-            <Link
-              className="inline-flex min-h-11 items-center gap-1 rounded border border-primary/30 px-3 font-mono text-xs hover:bg-primary/10"
-              href="/sounds"
-            >
-              Sounds <ArrowRight aria-hidden="true" size={14} />
-            </Link>
-            <Link
-              href="/templates"
-              className="group flex shrink-0 items-center gap-2 rounded border border-primary/50 bg-primary/10 px-4 py-1.5 font-mono text-[10px] text-primary uppercase tracking-widest transition-all hover:bg-primary/20 hover:shadow-[0_0_12px_rgba(var(--primary-rgb,0,180,255),0.15)]"
-            >
-              View Templates
-              <ArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-0.5" />
-            </Link>
-          </div>
-        </div>
-      </div>
 
       {/* Mobile floating buttons */}
       <div className="fixed right-4 bottom-6 left-4 z-40 flex items-center justify-between xl:hidden">
@@ -253,71 +199,38 @@ export default function ComponentsPage() {
         </div>
       </div>
 
-      {/* Main content */}
-      <main className="relative z-10 overflow-x-hidden">
-        <h1 className="sr-only">Tron-Inspired UI Components for shadcn/ui</h1>
-        <div className="flex h-[calc(100vh-88px)]">
-          {/* Left Sidebar - Component Explorer (Desktop) */}
+      <div className="relative z-10 flex items-start xl:[@media(min-height:640px)]:min-h-0 xl:[@media(min-height:640px)]:flex-1">
+        <aside
+          aria-label="Component explorer"
+          className="sticky top-[calc(4rem+1px)] hidden h-[calc(100dvh-4rem-1px)] shrink-0 xl:block xl:[@media(min-height:640px)]:h-auto xl:[@media(min-height:640px)]:self-stretch"
+        >
           <ItemExplorer
             currentItemId={selectedComponentId || undefined}
             onItemSelect={handleItemSelect}
           />
+        </aside>
 
-          {/* Main Preview Area */}
-          <div className="flex min-w-0 flex-1 flex-col overflow-hidden p-4 pb-24 md:p-6 xl:pb-6">
+        <div className="flex min-w-0 flex-1 flex-col xl:min-h-0 xl:self-stretch">
+          <main className="flex h-[calc(100dvh-88px)] min-h-96 flex-col overflow-hidden p-4 md:p-6 xl:[@media(min-height:640px)]:h-auto xl:[@media(min-height:640px)]:min-h-0 xl:[@media(min-height:640px)]:flex-1">
+            <h1 className="sr-only">
+              Tron-Inspired UI Components for shadcn/ui
+            </h1>
             <Preview component={selectedComponent} />
-          </div>
+          </main>
 
-          {/* Right Sidebar - Customizer (Desktop) */}
+          <footer className="flex shrink-0 flex-wrap items-center justify-between gap-x-3 border-primary/15 border-t bg-panel/80 px-3 pt-2 pb-20 font-mono text-foreground/70 text-xs xl:py-2">
+            <span>The Gridcn · {new Date().getFullYear()}</span>
+            <span className="text-primary/80">End of line</span>
+          </footer>
+        </div>
+
+        <aside
+          aria-label="Theme customizer"
+          className="sticky top-[calc(4rem+1px)] hidden h-[calc(100dvh-4rem-1px)] shrink-0 xl:block xl:[@media(min-height:640px)]:h-auto xl:[@media(min-height:640px)]:self-stretch"
+        >
           <Customizer />
-        </div>
-      </main>
-
-      {/* Footer */}
-      <footer className="relative z-10 border-primary/30 border-t bg-panel">
-        {/* CRT scanline effect */}
-        <div className="crt-scanlines pointer-events-none absolute inset-0 opacity-[0.03]" />
-        <UplinkHeader
-          leftText="SYSTEM: THE GRIDCN v1.0.0"
-          rightText="UPTIME: 99.9% - END OF LINE"
-        />
-
-        <div className="container mx-auto px-4 py-8">
-          <div className="flex flex-col items-center justify-between gap-6 md:flex-row">
-            <div className="flex items-center gap-4">
-              <TheGridcnLogo size="lg" />
-              <div className="h-8 w-px bg-primary/40" />
-              <div className="font-mono text-[10px]">
-                <div className="text-foreground tracking-widest">
-                  TRON-INSPIRED
-                </div>
-                <div className="text-primary tracking-wider">THEME SYSTEM</div>
-              </div>
-            </div>
-
-            <div className="flex flex-wrap items-center justify-center gap-3">
-              {["Next.js", "React", "Tailwind", "shadcn/ui", "Three.js"].map(
-                (tech) => (
-                  <span
-                    key={tech}
-                    className="border border-primary/30 bg-primary/5 px-2 py-1 font-mono text-[9px] text-foreground tracking-wider"
-                  >
-                    {tech}
-                  </span>
-                )
-              )}
-            </div>
-          </div>
-
-          <div className="mt-8 flex items-center justify-center gap-4">
-            <div className="h-px flex-1 bg-gradient-to-r from-transparent to-primary/30" />
-            <span className="font-mono text-[9px] text-foreground tracking-widest">
-              GRID YEAR {new Date().getFullYear()} • ALL PROGRAMS RESERVED
-            </span>
-            <div className="h-px flex-1 bg-gradient-to-l from-transparent to-primary/30" />
-          </div>
-        </div>
-      </footer>
+        </aside>
+      </div>
     </div>
   );
 }
