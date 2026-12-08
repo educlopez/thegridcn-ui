@@ -1,7 +1,11 @@
 import { existsSync } from "node:fs";
 import { readFile } from "node:fs/promises";
-import { join } from "node:path";
 import { type NextRequest, NextResponse } from "next/server";
+import {
+  readRegistrySegment,
+  registryDocumentPath,
+  resolvePublicRegistryFile,
+} from "@/lib/registry-path";
 
 /**
  * Route handler to serve individual registry item JSON files
@@ -17,18 +21,18 @@ export async function GET(
   _request: NextRequest,
   { params }: { params: Promise<{ name: string }> }
 ) {
+  const { name } = await params;
+  const componentName = readRegistrySegment(name);
+  if (!componentName) {
+    return NextResponse.json({ error: "Not found" }, { status: 404 });
+  }
+
   try {
-    const { name } = await params;
+    const publicPath = resolvePublicRegistryFile(componentName);
+    if (!publicPath) {
+      return NextResponse.json({ error: "Not found" }, { status: 404 });
+    }
 
-    // Remove .json extension if present
-    const componentName = name.replace(/\.json$/, "");
-
-    const publicPath = join(
-      process.cwd(),
-      "public",
-      "r",
-      `${componentName}.json`
-    );
     if (existsSync(publicPath)) {
       const content = await readFile(publicPath, "utf-8");
       return NextResponse.json(JSON.parse(content), {
@@ -39,13 +43,13 @@ export async function GET(
       });
     }
 
-    const registryPath = join(process.cwd(), "registry.json");
+    const registryPath = registryDocumentPath();
     if (existsSync(registryPath)) {
       const registryContent = await readFile(registryPath, "utf-8");
       const registry = JSON.parse(registryContent);
 
       const item = registry.items?.find(
-        (item: { name: string }) => item.name === componentName
+        (entry: { name: string }) => entry.name === componentName
       );
 
       if (item) {

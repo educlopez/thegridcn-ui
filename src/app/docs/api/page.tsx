@@ -1,9 +1,14 @@
 import type { Metadata } from "next";
 import { DocShell } from "@/components/docs/doc-shell";
 import { ProseDoc } from "@/components/docs/prose-doc";
+import { TechnicalDocSchema } from "@/components/docs/technical-doc-schema";
 import { renderMarkdownFile } from "@/lib/markdown";
 
 export const dynamic = "force-static";
+
+const heading = "API Reference";
+const subtitle =
+  "Registry, tokens, templates, and the light-cycle leaderboard — plus machine-readable catalogs for agents.";
 
 export const metadata: Metadata = {
   alternates: {
@@ -40,9 +45,15 @@ export default async function ApiDocsPage() {
         { label: "Docs" },
         { label: "API" },
       ]}
-      title="API Reference"
-      subtitle="Registry, tokens, templates, and the light-cycle leaderboard — plus machine-readable catalogs for agents."
+      title={heading}
+      subtitle={subtitle}
     >
+      <TechnicalDocSchema
+        dateModified="2026-08-21"
+        description={subtitle}
+        path="/docs/api"
+        title={heading}
+      />
       <ProseDoc html={html} />
     </DocShell>
   );

@@ -44,12 +44,14 @@ Browse every component with live switching across the six themes at [thegridcn.c
 
 ### 3. Install via the registry (recommended)
 
-The site exposes a shadcn-compatible registry. Apply a `registry:base` preset (Radix or Base UI — Vega is the New York look) or register the namespace yourself:
+The site exposes a shadcn-compatible registry. Apply a `registry:base` preset (Radix, Base UI, or UI SDK — Vega is the New York look; UI SDK needs shadcn 4.24+) or register the namespace yourself:
 
 ```bash
 npx shadcn@latest add @thegridcn/radix-vega
 # or
 npx shadcn@latest add @thegridcn/base-vega
+# or, after `shadcn init --base ui-sdk --preset nova` (shadcn 4.24+)
+npx shadcn@latest init https://thegridcn.com/r/ui-sdk-nova.json --force --no-reinstall
 ```
 
 ```json

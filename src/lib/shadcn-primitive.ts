@@ -1,4 +1,5 @@
 import { getShadcnInstallItems } from "@/lib/registry-name";
+import { SITE_ORIGIN } from "@/lib/site";
 import {
   getComponentsJson,
   getRegistryStyleName,
@@ -15,6 +16,11 @@ export const SHADCN_PRIMITIVES = [
     id: "base" as const,
     label: "Base UI",
     style: "base-vega",
+  },
+  {
+    id: "ui-sdk" as const,
+    label: "UI SDK",
+    style: "ui-sdk-nova",
   },
 ] as const;
 
@@ -35,6 +41,38 @@ export function getPrimitivePreset(primitive: RegistryPrimitive): string {
   return `@thegridcn/${getRegistryStyleName(primitive)}`;
 }
 
+export function getPrimitivePresetInitUrl(
+  primitive: RegistryPrimitive
+): string {
+  return `${SITE_ORIGIN}/r/${getRegistryStyleName(primitive)}.json`;
+}
+
+function shadcnRunnerFromAddPrefix(addPrefix: string): string {
+  return addPrefix.replace(/\s+add\s*$/, "");
+}
+
+function wrapUiSdkInitUrl(url: string): string {
+  const marker = "/r/";
+  const index = url.indexOf(marker);
+  if (index === -1) {
+    return `  ${url} \\`;
+  }
+  const head = url.slice(0, index + marker.length);
+  const tail = url.slice(index + marker.length);
+  return `  ${head}\\\n${tail} \\`;
+}
+
+function wrapUiSdkInitCommand(runner: string, url: string): string {
+  return `${runner} init \\\n${wrapUiSdkInitUrl(url)}\n  --force --no-reinstall`;
+}
+
+function wrapShadcnAddCommand(addPrefix: string, items: string[]): string {
+  if (items.length === 0) {
+    return addPrefix;
+  }
+  return `${addPrefix} \\\n  ${items.join(" \\\n  ")}`;
+}
+
 export function getPrimitiveMeta(primitive: RegistryPrimitive) {
   return (
     SHADCN_PRIMITIVES.find((item) => item.id === primitive) ??
@@ -47,6 +85,17 @@ export function buildShadcnAddCommand(
   primitive: RegistryPrimitive,
   items: string[] = []
 ): string {
+  if (primitive === "ui-sdk") {
+    const initCommand = wrapUiSdkInitCommand(
+      shadcnRunnerFromAddPrefix(addPrefix),
+      getPrimitivePresetInitUrl(primitive)
+    );
+    if (items.length === 0) {
+      return initCommand;
+    }
+    return `${initCommand} && \\\n${wrapShadcnAddCommand(addPrefix, items)}`;
+  }
+
   const parts = [getPrimitivePreset(primitive), ...items];
   return `${addPrefix} ${parts.join(" ")}`;
 }

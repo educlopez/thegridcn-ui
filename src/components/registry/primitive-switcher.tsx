@@ -10,7 +10,7 @@ export function PrimitiveSwitcher({ className }: { className?: string }) {
   return (
     <fieldset
       className={cn(
-        "m-0 grid min-w-0 grid-cols-2 gap-2 border-0 p-0",
+        "m-0 grid min-w-0 grid-cols-3 gap-2 border-0 p-0",
         className
       )}
     >

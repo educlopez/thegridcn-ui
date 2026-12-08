@@ -1,23 +1,38 @@
 /**
- * shadcn 4.18 design-system items.
+ * shadcn design-system items.
  *
  * A single `components.json` can only hold one `{library}-{style}` value.
- * This registry therefore ships two `registry:base` presets so consumers can
- * configure Radix (`radix-vega`) or Base UI (`base-vega`). Vega is the New
- * York look this project already uses.
+ * This registry ships `registry:base` presets so consumers can configure
+ * Radix (`radix-vega`), Base UI (`base-vega`), or UI SDK (`ui-sdk-nova`,
+ * `ui-sdk-vega`). Vega is the New York look this project already uses.
+ * UI SDK ships Nova and Vega (`init --base ui-sdk --preset nova` or `--preset vega`).
  *
- * Themes and HUD components are CSS-based and work with either primitive.
- * Copied `src/components/ui` items still import `@radix-ui/*`.
+ * Themes and HUD components are CSS-based and work with any of those bases.
+ * Copied `src/components/ui` items still import `@radix-ui/*` at the root
+ * `/r/{name}.json` URL. UI SDK presets point `@thegridcn` at
+ * `/r/styles/{style}/{name}.json`, where those ui items are passthroughs.
  */
 
 export const THEGRIDCN_REGISTRY_URL = "https://thegridcn.com/r/{name}.json";
+export const THEGRIDCN_REGISTRY_STYLE_URL =
+  "https://thegridcn.com/r/styles/{style}/{name}.json";
 
-export const REGISTRY_BASES = ["radix", "base"] as const;
-export const REGISTRY_STYLES = ["vega"] as const;
+export const REGISTRY_BASES = ["radix", "base", "ui-sdk"] as const;
+export const REGISTRY_STYLES = ["vega", "nova"] as const;
 
 export type RegistryPrimitive = (typeof REGISTRY_BASES)[number];
 export type RegistryVisualStyle = (typeof REGISTRY_STYLES)[number];
-export type RegistryStyleName = `${RegistryPrimitive}-${RegistryVisualStyle}`;
+export type RegistryStyleName =
+  | "radix-vega"
+  | "base-vega"
+  | "ui-sdk-nova"
+  | "ui-sdk-vega";
+
+const DEFAULT_VISUAL_STYLE: Record<RegistryPrimitive, RegistryVisualStyle> = {
+  base: "vega",
+  radix: "vega",
+  "ui-sdk": "nova",
+};
 
 const SHARED_CONFIG = {
   aliases: {
@@ -44,11 +59,23 @@ const SHARED_CONFIG = {
   tsx: true,
 } as const;
 
+const UI_SDK_CONFIG = {
+  ...SHARED_CONFIG,
+  registries: {
+    "@thegridcn": THEGRIDCN_REGISTRY_STYLE_URL,
+  },
+} as const;
+
 export const REGISTRY_FONTS = [
   {
     $schema: "https://ui.shadcn.com/schema/registry-item.json",
     description: "Rajdhani body font used by The Gridcn.",
     font: {
+      // Vite installs Fontsource. The CLI defaults to
+      // @fontsource-variable/<name>, and that package does not exist for
+      // Rajdhani. This static package does. Next ignores it and keeps
+      // next/font/google.
+      dependency: "@fontsource/rajdhani",
       family: "'Rajdhani', sans-serif",
       import: "Rajdhani",
       provider: "google" as const,
@@ -91,7 +118,11 @@ export const REGISTRY_FONTS = [
   },
 ] as const;
 
-const FONT_REGISTRY_DEPENDENCIES = REGISTRY_FONTS.map((item) => item.name);
+// Bare names resolve against ui.shadcn.com/r/styles/{style}/.
+// These fonts exist only in this registry, so the CLI must be sent to @thegridcn.
+const FONT_REGISTRY_DEPENDENCIES = REGISTRY_FONTS.map(
+  (item) => `@thegridcn/${item.name}`
+);
 
 const RADIX_VEGA_DOCS = `Configures components.json for Radix UI + Vega (the New York look).
 
@@ -104,6 +135,18 @@ const BASE_VEGA_DOCS = `Configures components.json for Base UI + Vega (the New Y
 Registers the @thegridcn namespace and installs Rajdhani, Orbitron, and Geist Mono.
 
 Theme CSS, intensity styles, and HUD/thegridcn components are CSS-based and work with Base UI. @thegridcn/button and other ui/ items still copy Radix source — keep your own Base UI primitives for those, or use @thegridcn/radix-vega instead.`;
+
+const UI_SDK_NOVA_DOCS = `Configures components.json for UI SDK + Nova (shadcn init --base ui-sdk --preset nova).
+
+Registers the @thegridcn namespace at /r/styles/{style}/{name}.json and installs Rajdhani, Orbitron, and Geist Mono.
+
+Dialog, Select, and other ui/ primitives are passthroughs: they depend on the official shadcn item for your style and do not overwrite components/ui. HUD, radar, data-card, and theme CSS layer on top of @ui-sdk/react.`;
+
+const UI_SDK_VEGA_DOCS = `Configures components.json for UI SDK + Vega (the New York look, same visual language as radix-vega / base-vega).
+
+Registers the @thegridcn namespace at /r/styles/{style}/{name}.json and installs Rajdhani, Orbitron, and Geist Mono.
+
+Same passthrough rules as ui-sdk-nova: copied ui/ items do not write Radix source over UI SDK primitives.`;
 
 export const REGISTRY_BASE_ITEMS = [
   {
@@ -136,6 +179,36 @@ export const REGISTRY_BASE_ITEMS = [
     title: "The Gridcn (Base UI / Vega)",
     type: "registry:base" as const,
   },
+  {
+    $schema: "https://ui.shadcn.com/schema/registry-item.json",
+    config: {
+      ...UI_SDK_CONFIG,
+      style: "ui-sdk-nova",
+    },
+    description:
+      "The Gridcn on UI SDK with Nova style, aliases, fonts, and a style-aware @thegridcn registry URL.",
+    docs: UI_SDK_NOVA_DOCS,
+    extends: "none",
+    name: "ui-sdk-nova",
+    registryDependencies: FONT_REGISTRY_DEPENDENCIES,
+    title: "The Gridcn (UI SDK / Nova)",
+    type: "registry:base" as const,
+  },
+  {
+    $schema: "https://ui.shadcn.com/schema/registry-item.json",
+    config: {
+      ...UI_SDK_CONFIG,
+      style: "ui-sdk-vega",
+    },
+    description:
+      "The Gridcn on UI SDK with Vega (New York) style, aliases, fonts, and a style-aware @thegridcn registry URL.",
+    docs: UI_SDK_VEGA_DOCS,
+    extends: "none",
+    name: "ui-sdk-vega",
+    registryDependencies: FONT_REGISTRY_DEPENDENCIES,
+    title: "The Gridcn (UI SDK / Vega)",
+    type: "registry:base" as const,
+  },
 ] as const;
 
 export const DESIGN_SYSTEM_ITEMS = [...REGISTRY_FONTS, ...REGISTRY_BASE_ITEMS];
@@ -144,22 +217,29 @@ export type DesignSystemItem = (typeof DESIGN_SYSTEM_ITEMS)[number];
 
 export function getRegistryStyleName(
   primitive: RegistryPrimitive,
-  style: RegistryVisualStyle = "vega"
+  style?: RegistryVisualStyle
 ): RegistryStyleName {
-  return `${primitive}-${style}`;
+  const visual = style ?? DEFAULT_VISUAL_STYLE[primitive];
+  return `${primitive}-${visual}` as RegistryStyleName;
 }
 
-export function getRegistryBaseItem(primitive: RegistryPrimitive) {
-  const style = getRegistryStyleName(primitive);
-  const item = REGISTRY_BASE_ITEMS.find((entry) => entry.name === style);
+export function getRegistryBaseItem(
+  primitive: RegistryPrimitive,
+  style?: RegistryVisualStyle
+) {
+  const name = getRegistryStyleName(primitive, style);
+  const item = REGISTRY_BASE_ITEMS.find((entry) => entry.name === name);
   if (!item) {
-    throw new Error(`Missing registry:base item for ${style}`);
+    throw new Error(`Missing registry:base item for ${name}`);
   }
   return item;
 }
 
-export function getComponentsJson(primitive: RegistryPrimitive): string {
-  const item = getRegistryBaseItem(primitive);
+export function getComponentsJson(
+  primitive: RegistryPrimitive,
+  style?: RegistryVisualStyle
+): string {
+  const item = getRegistryBaseItem(primitive, style);
   return `${JSON.stringify(
     {
       $schema: "https://ui.shadcn.com/schema.json",
