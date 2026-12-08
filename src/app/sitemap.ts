@@ -21,6 +21,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       changeFrequency: "monthly",
+      priority: 0.7,
+      url: `${BASE_URL}/sounds`,
+    },
+    {
+      changeFrequency: "monthly",
+      priority: 0.7,
+      url: `${BASE_URL}/effects`,
+    },
+    {
+      changeFrequency: "monthly",
       priority: 0.8,
       url: `${BASE_URL}/templates`,
     },
