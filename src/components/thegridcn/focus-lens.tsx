@@ -256,6 +256,10 @@ export function FocusLens({
     native = mountHtmlCanvasSurface({
       onFallback: fallback,
       onPaint: (canvas) => {
+        if (Math.min(canvas.clientWidth, canvas.clientHeight) < 30) {
+          fallback();
+          return;
+        }
         source = canvas;
         dirty = true;
         if (!reported) {
@@ -292,7 +296,7 @@ export function FocusLens({
   }
 
   function handleKeys(event: KeyboardEvent<HTMLElement>) {
-    if (!inspecting) {
+    if (!inspecting || event.target !== event.currentTarget) {
       return;
     }
     if (event.key === "Escape") {

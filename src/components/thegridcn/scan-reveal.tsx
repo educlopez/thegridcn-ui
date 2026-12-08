@@ -205,9 +205,12 @@ export const ScanReveal = forwardRef<ScanRevealHandle, ScanRevealProps>(
             if (current.current !== attempt) {
               return;
             }
-            current.current = null;
-            cancel();
-            apply();
+            try {
+              cancel();
+              apply();
+            } finally {
+              current.current = null;
+            }
             if (cue) {
               playGridSound(cue);
             }
@@ -277,6 +280,8 @@ export const ScanReveal = forwardRef<ScanRevealHandle, ScanRevealProps>(
             }
             const previous = before;
             const next = after;
+            const layoutWidth = source.clientWidth;
+            const layoutHeight = source.clientHeight;
             const begin = performance.now();
             target.dataset.scanReveal = "canvas";
 
@@ -286,7 +291,13 @@ export const ScanReveal = forwardRef<ScanRevealHandle, ScanRevealProps>(
                 finish("canvas");
                 return;
               }
-              if (gpu && !drawGpu(source, progress)) {
+              if (
+                source.width !== next.width ||
+                source.height !== next.height ||
+                source.clientWidth !== layoutWidth ||
+                source.clientHeight !== layoutHeight ||
+                (gpu && !drawGpu(source, progress))
+              ) {
                 finish("dom");
                 return;
               }

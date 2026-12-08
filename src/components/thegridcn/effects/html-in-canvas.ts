@@ -88,7 +88,7 @@ export function playCanvasEffect({
     );
     const gutterY = Math.min(96, height * 0.22);
     const scale = Math.min(2, window.devicePixelRatio || 1);
-    const widthPx = Math.round(bounds.width * scale);
+    const widthPx = Math.round(stage.clientWidth * scale);
     const heightPx = Math.round(height * scale);
     if (canvas.width !== widthPx) {
       canvas.width = widthPx;

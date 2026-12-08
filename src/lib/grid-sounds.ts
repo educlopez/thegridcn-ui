@@ -131,6 +131,7 @@ const listeners = new Set<() => void>();
 let enabled: boolean | undefined;
 let context: AudioContext | undefined;
 let master: GainNode | undefined;
+let playbackGeneration = 0;
 let lastPlayed = Number.NEGATIVE_INFINITY;
 const pendingVoices = new Set<OscillatorNode>();
 
@@ -148,6 +149,7 @@ function isEnabled() {
 }
 
 function silence() {
+  playbackGeneration++;
   if (master) {
     master.gain.value = 0;
   }
@@ -167,25 +169,26 @@ function syncPreference(event: StorageEvent) {
   if (event.key !== STORAGE_KEY && event.key !== null) {
     return;
   }
-  enabled = readPreference();
+  enabled = event.key === null ? readPreference() : event.newValue === "on";
   if (!enabled) {
     silence();
   }
   notify();
 }
 
-function subscribe(listener: () => void) {
-  if (listeners.size === 0) {
+function watchPreference() {
+  // Registering the same callback again is a no-op. Keep it attached for
+  // imperative consumers and scheduled voices even between React subscribers.
+  if (typeof window !== "undefined") {
     window.addEventListener("storage", syncPreference);
   }
+}
+
+function subscribe(listener: () => void) {
+  watchPreference();
   listeners.add(listener);
   return () => {
     listeners.delete(listener);
-    if (listeners.size === 0) {
-      window.removeEventListener("storage", syncPreference);
-      // Re-read storage on the next route when there are no subscribers.
-      enabled = undefined;
-    }
   };
 }
 
@@ -199,6 +202,7 @@ export function useGridSoundEnabled() {
 
 /** Call from an intentional interaction to unlock Web Audio. */
 export function prepareGridSound() {
+  watchPreference();
   if (!isEnabled() || typeof AudioContext === "undefined") {
     return;
   }
@@ -215,6 +219,7 @@ export function prepareGridSound() {
 }
 
 export function setGridSoundEnabled(value: boolean) {
+  watchPreference();
   enabled = value;
   try {
     window.localStorage.setItem(STORAGE_KEY, value ? "on" : "off");
@@ -269,8 +274,14 @@ export function playGridSound(name: GridSound) {
   if (!isEnabled()) {
     return;
   }
+  const generation = playbackGeneration;
   const play = () => {
-    if (!isEnabled() || context?.state !== "running" || !master) {
+    if (
+      generation !== playbackGeneration ||
+      !isEnabled() ||
+      context?.state !== "running" ||
+      !master
+    ) {
       return;
     }
     const now = performance.now();

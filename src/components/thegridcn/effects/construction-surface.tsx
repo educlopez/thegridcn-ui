@@ -111,7 +111,7 @@ export function ConstructionSurface({
         const start = performance.now();
         function draw(now: number) {
           const t = Math.min(1, (now - start) / 360);
-          if (t >= 1) {
+          if (t >= 1 || source.width !== w || source.height !== h) {
             release();
             capture?.dispose();
             return;

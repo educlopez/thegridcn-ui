@@ -496,7 +496,11 @@ export function makeInspectionWebGL(
       if (canvas.height !== frame.pixelHeight) {
         canvas.height = frame.pixelHeight;
       }
-      context.viewport(0, 0, canvas.width, canvas.height);
+      const { drawingBufferWidth, drawingBufferHeight } = context;
+      if (!(drawingBufferWidth && drawingBufferHeight)) {
+        return false;
+      }
+      context.viewport(0, 0, drawingBufferWidth, drawingBufferHeight);
       context.uniform2f(size, frame.width, frame.height);
       context.uniform4f(
         control,

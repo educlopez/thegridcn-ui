@@ -25,10 +25,11 @@ export function PerceptionField({
   const [active, setActive] = useState<string | null>(null);
   const [pinned, setPinned] = useState<string | null>(null);
   const prefix = useId();
+  const validPin = sectors.some(({ id }) => id === pinned) ? pinned : null;
   return (
     <section aria-label={label} className="grid gap-2 md:grid-cols-3">
       {sectors.map((sector, index) => {
-        const open = (pinned ?? active) === sector.id;
+        const open = (validPin ?? active) === sector.id;
         const target = `${prefix}-${index}`;
         return (
           <div
@@ -38,7 +39,7 @@ export function PerceptionField({
               const focused = document.activeElement;
               if (
                 e.pointerType === "mouse" &&
-                pinned === null &&
+                validPin === null &&
                 !(
                   focused?.matches("a") &&
                   e.currentTarget.parentElement?.contains(focused)
@@ -51,11 +52,11 @@ export function PerceptionField({
             <button
               type="button"
               aria-expanded={open}
-              aria-pressed={pinned === sector.id}
+              aria-pressed={validPin === sector.id}
               aria-controls={target}
               className="flex min-h-20 w-full items-center justify-between gap-2 border-primary/20 border-b bg-primary/5 p-3 text-left focus-visible:outline-2 focus-visible:outline-primary focus-visible:-outline-offset-2"
               onClick={() => {
-                const next = pinned === sector.id ? null : sector.id;
+                const next = validPin === sector.id ? null : sector.id;
                 setActive(null);
                 setPinned(next);
                 if (sound && next !== null) {

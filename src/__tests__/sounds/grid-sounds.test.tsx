@@ -12,6 +12,59 @@ afterEach(() => {
 });
 
 describe("Grid Sounds", () => {
+  it("keeps the in-memory preference across subscriber remounts when storage is blocked", () => {
+    const blocked = () => {
+      throw new Error("Storage unavailable");
+    };
+    vi.stubGlobal("localStorage", { getItem: blocked, setItem: blocked });
+    const first = render(<SoundToggle />);
+    fireEvent.click(screen.getByRole("button", { name: "Demo sound" }));
+    first.unmount();
+    render(<SoundToggle />);
+    expect(screen.getByRole("button", { name: "Demo sound" })).toHaveAttribute(
+      "aria-pressed",
+      "true"
+    );
+  });
+
+  it("invalidates deferred cues on cross-tab mute without a mounted hook", async () => {
+    let finishResume: () => void = () => {
+      throw new Error("Expected resume to be pending");
+    };
+    const pending = new Promise<void>((resolve) => {
+      finishResume = resolve;
+    });
+    const makeOscillator = vi.fn(() => {
+      throw new Error("Muted cue must not start");
+    });
+    const gain = { connect: vi.fn(), gain: { value: 0 } };
+    const audio = {
+      createGain: () => gain,
+      createOscillator: makeOscillator,
+      resume: () => pending,
+      state: "suspended",
+    };
+    vi.stubGlobal("AudioContext", function MockAudioContext() {
+      return audio;
+    });
+    setGridSoundEnabled(true);
+    playGridSound("confirm");
+    window.dispatchEvent(
+      new StorageEvent("storage", {
+        key: "thegridcn-sound-enabled",
+        newValue: "off",
+      })
+    );
+    expect(gain.gain.value).toBe(0);
+    setGridSoundEnabled(true);
+    audio.state = "running";
+    finishResume();
+    await pending;
+    await Promise.resolve();
+    expect(makeOscillator).not.toHaveBeenCalled();
+    audio.state = "closed";
+  });
+
   it("does not create an audio context before the user opts in", () => {
     const entries = new Map();
     vi.stubGlobal("localStorage", {

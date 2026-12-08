@@ -36,7 +36,7 @@ export function SoundToggle({
       type="button"
     >
       <Icon aria-hidden="true" size={16} />
-      {!compact && (enabled ? "Sound on" : "Sound off")}
+      {!compact && "Demo sound"}
     </button>
   );
 }

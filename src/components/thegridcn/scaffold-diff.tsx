@@ -63,6 +63,8 @@ export function ScaffoldDiff({
         <tbody>
           {rows.map((row) => {
             const delta = row.after - row.before;
+            const rounded = Number(Math.abs(delta).toFixed(3));
+            const deltaText = `${delta > 0 ? "+" : "-"}${rounded || "<0.001"} ${row.unit ?? ""}`;
             const value = compared ? row.after : row.before;
             return (
               <tr key={row.id} className="border-primary/20 border-t">
@@ -85,11 +87,7 @@ export function ScaffoldDiff({
                     compared && delta ? "text-primary" : "text-muted-foreground"
                   }
                 >
-                  {compared
-                    ? delta
-                      ? `${delta > 0 ? "+" : ""}${Number(delta.toFixed(3))} ${row.unit ?? ""}`
-                      : "Unchanged"
-                    : "—"}
+                  {compared ? (delta ? deltaText : "Unchanged") : "—"}
                 </td>
               </tr>
             );

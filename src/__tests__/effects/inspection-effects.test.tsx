@@ -5,7 +5,7 @@ import {
   render,
   screen,
 } from "@testing-library/react";
-import { useRef, useState } from "react";
+import { createRef, useRef, useState } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { FocusLens } from "@/components/thegridcn/focus-lens";
 import {
@@ -23,6 +23,38 @@ afterEach(() => {
 });
 
 describe("DOM inspection effects", () => {
+  it("rejects a reveal nested in its DOM commit but allows one after completion", async () => {
+    const ref = createRef<ScanRevealHandle>();
+    const nested = vi.fn();
+    const followup = vi.fn();
+    let nestedResult: boolean | undefined;
+    let followupResult: boolean | undefined;
+    render(
+      <ScanReveal
+        ref={ref}
+        onComplete={() => {
+          if (followupResult === undefined) {
+            followupResult = ref.current?.reveal(followup);
+          }
+        }}
+      >
+        Data
+      </ScanReveal>
+    );
+    await act(async () => {
+      expect(
+        ref.current?.reveal(() => {
+          nestedResult = ref.current?.reveal(nested);
+        })
+      ).toBe(true);
+      await Promise.resolve();
+    });
+    expect(nestedResult).toBe(false);
+    expect(nested).not.toHaveBeenCalled();
+    expect(followupResult).toBe(true);
+    expect(followup).toHaveBeenCalledOnce();
+  });
+
   it("enlarges real data without a canvas or duplicate DOM", () => {
     render(
       <FocusLens>

@@ -243,7 +243,7 @@ export function TronHeader({ navItems }: TronHeaderProps) {
       {/* Mobile Menu Panel */}
       <div
         className={cn(
-          "fixed top-0 right-0 z-50 h-full w-72 transform border-primary/30 border-l bg-panel transition-transform duration-300 ease-in-out lg:hidden",
+          "fixed top-0 right-0 z-50 h-dvh w-72 transform overflow-y-auto border-primary/30 border-l bg-panel transition-transform duration-300 ease-in-out lg:hidden",
           mobileMenuOpen ? "translate-x-0" : "translate-x-full"
         )}
       >

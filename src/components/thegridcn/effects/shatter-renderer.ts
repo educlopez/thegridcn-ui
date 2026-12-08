@@ -21,6 +21,9 @@ function clipPolygon(poly: Point[], distance: (point: Point) => number) {
 function fractureCells(width: number, height: number) {
   const cols = Math.max(4, Math.round(width / 111));
   const rows = Math.max(4, Math.round(height / 100));
+  if (cols * rows > 256) {
+    return null;
+  }
   const wobble = (n: number) => {
     const value = Math.sin(n * 57.713 + 8.219) * 43_758.5453;
     return value - Math.floor(value);
@@ -86,7 +89,11 @@ function fractureCells(width: number, height: number) {
 
 function createMesh(width: number, height: number) {
   const mesh: number[] = [];
-  for (const { x, y, points, random } of fractureCells(width, height)) {
+  const cells = fractureCells(width, height);
+  if (!cells) {
+    return null;
+  }
+  for (const { x, y, points, random } of cells) {
     const back = -0.65 - random[2] * 0.85;
     const vertex = (
       [px, py]: Point,
@@ -200,7 +207,9 @@ const fragmentShader = `
   void main() {
     vec3 n = normalize(normal);
     float light = max(0., dot(n, normalize(vec3(-.45, -.58, .72))));
-    vec3 source = texture2D(livePanel, clamp(uv, 0., 1.)).rgb;
+    vec4 texel = texture2D(livePanel, clamp(uv, 0., 1.));
+    if (texel.a == 0.) discard;
+    vec3 source = texel.rgb;
     float glare = pow(max(0., dot(n, normalize(vec3(-.32, -.45, 1.)))), 16.);
     float rim = pow(1. - abs(n.z), 2.2);
     float reflectedEdge = 1. - smoothstep(.22, 1.65, edgeDistance);
@@ -216,7 +225,7 @@ const fragmentShader = `
     vec3 face = mix(source, lit, min(1., energy * 1.28));
     vec3 side = gleam * (.25 + .6 * light) + source * .18;
     vec3 back = face * .70 + themeAccent * energy * .16;
-    gl_FragColor = vec4(material > 1.5 ? side : (material > .5 ? back : face), 1.);
+    gl_FragColor = vec4(material > 1.5 ? side : (material > .5 ? back : face), texel.a);
   }
 `;
 
@@ -225,6 +234,7 @@ export function createShatterRenderer(canvas: HTMLCanvasElement) {
     alpha: true,
     antialias: true,
     depth: true,
+    premultipliedAlpha: false,
   });
   if (!gl) {
     return null;
@@ -343,13 +353,20 @@ export function createShatterRenderer(canvas: HTMLCanvasElement) {
         canvas.height = h;
       }
       if (meshWidth !== width || meshHeight !== height) {
+        const mesh = createMesh(width, height);
+        if (!mesh) {
+          return false;
+        }
         meshWidth = width;
         meshHeight = height;
-        const mesh = createMesh(width, height);
         gl.bufferData(gl.ARRAY_BUFFER, mesh, gl.STATIC_DRAW);
         vertices = mesh.length / 12;
       }
-      gl.viewport(0, 0, canvas.width, canvas.height);
+      const { drawingBufferWidth, drawingBufferHeight } = gl;
+      if (!(drawingBufferWidth && drawingBufferHeight)) {
+        return false;
+      }
+      gl.viewport(0, 0, drawingBufferWidth, drawingBufferHeight);
       gl.enable(gl.DEPTH_TEST);
       // biome-ignore lint/suspicious/noBitwiseOperators: WebGL clear accepts a bit mask.
       gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
@@ -362,6 +379,9 @@ export function createShatterRenderer(canvas: HTMLCanvasElement) {
           gl.UNSIGNED_BYTE,
           source
         );
+        if (gl.getError() !== gl.NO_ERROR) {
+          return false;
+        }
         uploadedVersion = captureVersion;
       }
       gl.uniform2f(panelUniform, width, height);
