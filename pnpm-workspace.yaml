@@ -46,6 +46,9 @@ overrides:
   "@modelcontextprotocol/sdk": "^1.32.1"
   # GHSA-mrhx-c7xc-m3w5: every installed zod is 4.x; no 3.x copy in the tree.
   zod: "4.6.6"
+  # GHSA-ghv9-86vm-4v8m, GHSA-m6qr-m48x-3xhh, GHSA-w3gc-668g-rf8f.
+  # Parents still declare ^7.0.x; none require >=7.1.1.
+  cross-spawn: "^7.1.1"
 
 # SECURITY: supply-chain hardening (npm-security-best-practices)
 minimumReleaseAge: 2880
