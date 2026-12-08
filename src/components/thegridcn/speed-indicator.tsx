@@ -22,7 +22,7 @@ export function SpeedIndicator({
         </span>
         <div className="h-1 w-16 overflow-hidden rounded-full bg-muted">
           <div
-            className="h-full bg-primary transition-all"
+            className="h-full bg-primary transition-[width]"
             style={{ width: `${(speed / maxSpeed) * 100}%` }}
           />
         </div>

@@ -78,7 +78,7 @@ export function FileUpload({
         onDragLeave={() => setDragging(false)}
         onDrop={handleDrop}
         className={cn(
-          "group relative flex cursor-pointer flex-col items-center justify-center rounded border-2 border-dashed px-6 py-10 transition-all",
+          "group relative flex cursor-pointer flex-col items-center justify-center rounded border-2 border-dashed px-6 py-10 transition-[color,background-color,border-color,box-shadow,opacity]",
           disabled && "cursor-not-allowed opacity-40",
           dragging
             ? "border-primary bg-primary/5 shadow-[0_0_20px_rgba(var(--primary-rgb,0,180,255),0.1)]"

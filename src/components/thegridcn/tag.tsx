@@ -46,7 +46,7 @@ export function Tag({
     <span
       data-slot="tron-tag"
       className={cn(
-        "inline-flex items-center gap-1.5 rounded border font-mono uppercase tracking-widest transition-all duration-200",
+        "inline-flex items-center gap-1.5 rounded border font-mono uppercase tracking-widest transition-[color,background-color,border-color,box-shadow,opacity,padding,font-size] duration-200",
         variantStyles[variant],
         sizeStyles[size],
         glow && variantGlow[variant],

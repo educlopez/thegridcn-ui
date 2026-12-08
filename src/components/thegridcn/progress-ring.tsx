@@ -181,7 +181,7 @@ export function ProgressRing({
             strokeDashoffset={offset}
             filter={`url(#${CSS.escape(filterId)})`}
             transform={`rotate(-90 ${center} ${center})`}
-            className="transition-all duration-700 ease-out"
+            className="transition-[stroke-dashoffset] duration-400 ease-out"
           />
 
           {/* Pulsing glow arc (duplicate, thicker, lower opacity) */}
@@ -196,7 +196,7 @@ export function ProgressRing({
             strokeDasharray={circumference}
             strokeDashoffset={offset}
             transform={`rotate(-90 ${center} ${center})`}
-            className="animate-pulse transition-all duration-700 ease-out"
+            className="animate-pulse transition-[stroke-dashoffset] duration-400 ease-out"
             opacity={0.1}
           />
 

@@ -49,7 +49,7 @@ export function Chip({
       disabled={disabled}
       data-slot="tron-chip"
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-full border font-mono uppercase tracking-widest transition-all",
+        "inline-flex items-center gap-1.5 rounded-full border font-mono uppercase tracking-widest transition-[color,background-color,border-color,box-shadow,opacity]",
         size === "sm" ? "px-2.5 py-0.5 text-[8px]" : "px-3 py-1 text-[9px]",
         disabled && "cursor-not-allowed opacity-40",
         selected ? v.active : v.base,

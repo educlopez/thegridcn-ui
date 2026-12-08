@@ -118,7 +118,7 @@ export function Heatmap({
               <div
                 key={ci}
                 className={cn(
-                  "h-4 flex-1 rounded-sm transition-all duration-300",
+                  "h-4 flex-1 rounded-sm transition-[background-color,opacity] duration-300",
                   ri <= revealedRow ? getCellClass(cell) : "bg-foreground/5",
                   ri <= revealedRow && "opacity-100",
                   ri > revealedRow && "opacity-0"

@@ -75,7 +75,7 @@ export function AvatarGroup({
         <div
           key={i}
           className={cn(
-            "relative shrink-0 rounded-full ring-background transition-all duration-300",
+            "relative shrink-0 rounded-full ring-background transition-[transform,scale,opacity] duration-300",
             config.ring,
             i > 0 && "-ml-2",
             i <= revealedIdx ? "scale-100 opacity-100" : "scale-75 opacity-0"
@@ -123,7 +123,7 @@ export function AvatarGroup({
       {remaining > 0 && (
         <div
           className={cn(
-            "relative -ml-2 flex shrink-0 items-center justify-center rounded-full border border-primary/30 bg-card font-mono text-foreground/60 ring-background transition-all duration-300",
+            "relative -ml-2 flex shrink-0 items-center justify-center rounded-full border border-primary/30 bg-card font-mono text-foreground/60 ring-background transition-[transform,scale,opacity] duration-300",
             config.ring,
             config.text,
             visible.length <= revealedIdx

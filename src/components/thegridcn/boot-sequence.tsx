@@ -160,7 +160,7 @@ export function BootSequence({
       <div className="border-border/50 border-t px-4 py-2">
         <div className="h-1 w-full overflow-hidden rounded-full bg-foreground/10">
           <div
-            className="h-full rounded-full bg-primary shadow-[0_0_6px_var(--primary)] transition-all duration-500 ease-out"
+            className="h-full rounded-full bg-primary shadow-[0_0_6px_var(--primary)] transition-[width] duration-500 ease-out"
             style={{ width: `${progress}%` }}
           />
         </div>

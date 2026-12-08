@@ -37,7 +37,7 @@ export function PricingCard({
     <div
       data-slot="tron-pricing-card"
       className={cn(
-        "group relative flex flex-col overflow-hidden rounded border bg-card/80 backdrop-blur-sm transition-all duration-300",
+        "group relative flex flex-col overflow-hidden rounded border bg-card/80 backdrop-blur-sm transition-[color,background-color,border-color,box-shadow,opacity] duration-300",
         highlighted
           ? "border-primary/60 shadow-[0_0_30px_rgba(var(--primary-rgb,0,180,255),0.1)]"
           : "border-primary/20 hover:border-primary/40",
@@ -105,7 +105,7 @@ export function PricingCard({
           type="button"
           onClick={onCtaClick}
           className={cn(
-            "w-full rounded border py-2 font-mono text-[10px] uppercase tracking-widest transition-all duration-300",
+            "w-full rounded border py-2 font-mono text-[10px] uppercase tracking-widest transition-[color,background-color,border-color,box-shadow,opacity] duration-300",
             highlighted
               ? "border-primary bg-primary/20 text-primary shadow-[0_0_12px_rgba(var(--primary-rgb,0,180,255),0.15)] hover:bg-primary/30"
               : "border-primary/30 text-foreground/60 hover:border-primary/50 hover:text-primary"
