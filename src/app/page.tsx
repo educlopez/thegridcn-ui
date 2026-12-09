@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { HomePage } from "./home-page";
 
-const title = "Tron UI for shadcn/ui | The Gridcn";
+const title = "shadcn grid | Tron UI | The Gridcn";
 const description =
   "Tron UI kit for React on shadcn/ui: HUD components, Greek-god color themes, and Three.js effects. Install from the registry and ship.";
 
