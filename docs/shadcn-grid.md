@@ -82,7 +82,7 @@ export default function DashboardPage() {
 
 Start the app with `npm run dev` (or your package manager's equivalent) and open `/dashboard`. The metric cards stack on mobile, switch to two columns at `sm`, and fill three at `lg`. At `lg`, the incident list and on-call panel also sit side by side, in a 2:1 split. No client-side viewport checks are needed.
 
-When adapting the dashboard, test with a long metric label or incident ID. The `minmax(0, …)` tracks let the incident and on-call columns shrink. They do not wrap long unbroken text; add `wrap-anywhere` to the text element if it overflows its panel.
+When adapting the dashboard, test with a long metric label or incident ID. The `minmax(0, …)` tracks let the incident and on-call columns shrink. They do not wrap long unbroken text. Set `overflow-wrap: anywhere` on the text element if it overflows its panel; this does not depend on a Tailwind utility.
 
 To see a larger version with charts and additional panels, open the [full dashboard template](/templates/dashboard).
 
