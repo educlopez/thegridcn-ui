@@ -1,11 +1,12 @@
-A shadcn grid is a responsive layout built with shadcn/ui primitives. The Gridcn ships Tron UI panels, bento blocks, and dashboard grids you can install into that stack.
+A shadcn grid is a CSS Grid layout for shadcn/ui components. The grid controls columns and gaps; the cards inside it control how each item looks. The Gridcn adds installable Tron-style cards and panels without replacing your layout CSS.
 
-## What you get
+## Choose a grid layout
 
-- Dashboard and analytics templates with metric grids
-- Landing feature grids and HUD panels
-- Components that drop into a standard shadcn/ui project
-- Greek-god color themes without rewriting your tokens
+| What you need | Start with | What controls the layout |
+| --- | --- | --- |
+| Equal-width metric cards or a gallery | Tailwind CSS Grid with shadcn/ui [Card](https://ui.shadcn.com/docs/components/base/card), or The Gridcn's DataCard in the example below | The parent sets the column count at each breakpoint. |
+| Feature cards with different spans | The Gridcn's [Bento Grid registry item](/r/bento-grid.json) | Cards stack in one column on mobile. At `md` and above, choose two, three, or four columns and set the span on each item. |
+| Records you need to sort or filter by column | shadcn/ui [Data Table](https://ui.shadcn.com/docs/components/base/data-table) | Use rows and columns for comparable data, not a visual grid of cards. |
 
 ## Install
 
@@ -80,6 +81,8 @@ export default function DashboardPage() {
 ### 3. Check the layout
 
 Start the app with `npm run dev` (or your package manager's equivalent) and open `/dashboard`. The metric cards stack on mobile, switch to two columns at `sm`, and fill three at `lg`. At `lg`, the incident list and on-call panel also sit side by side, in a 2:1 split. No client-side viewport checks are needed.
+
+When adapting the dashboard, test with a long metric label or incident ID. The `minmax(0, …)` tracks let the incident and on-call columns shrink. They do not wrap long unbroken text. Set `overflow-wrap: anywhere` on the text element if it overflows its panel; this does not depend on a Tailwind utility.
 
 To see a larger version with charts and additional panels, open the [full dashboard template](/templates/dashboard).
 
