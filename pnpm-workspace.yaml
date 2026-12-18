@@ -39,7 +39,7 @@ overrides:
   browserslist: "^4.28.7"
   source-map-js: "^1.2.2"
   "undici@7": "^7.29.1"
-  "vite@7": "^7.3.7"
+  "vite@7": "^7.3.8"
   baseline-browser-mapping: "^2.11.0"
   "fflate@0.6": "^0.6.11"
   postcss-selector-parser: "^7.1.6"
