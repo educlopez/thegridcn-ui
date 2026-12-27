@@ -67,7 +67,7 @@ export function ProgressRing({
       setDisplayValue(clamped);
     });
     return () => cancelAnimationFrame(raf);
-  }, [clamped, animated]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [clamped, animated]);
 
   // Update display value when prop changes (after initial mount)
   React.useEffect(() => {

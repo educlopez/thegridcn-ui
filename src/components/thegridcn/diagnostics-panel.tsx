@@ -77,9 +77,11 @@ export function DiagnosticsPanel({
     metrics.map(() => false)
   );
 
+  const metricCount = metrics.length;
+
   React.useEffect(() => {
     const timers: ReturnType<typeof setTimeout>[] = [];
-    metrics.forEach((_, i) => {
+    for (let i = 0; i < metricCount; i++) {
       timers.push(
         setTimeout(
           () => {
@@ -92,9 +94,9 @@ export function DiagnosticsPanel({
           150 + i * 120
         )
       );
-    });
+    }
     return () => timers.forEach(clearTimeout);
-  }, [metrics.forEach]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [metricCount]);
 
   return (
     <div
