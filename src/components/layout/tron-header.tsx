@@ -241,112 +241,118 @@ export function TronHeader({ navItems }: TronHeaderProps) {
         onClick={() => setMobileMenuOpen(false)}
       />
 
-      {/* Mobile Menu Panel */}
+      {/* Mobile Menu Panel. The wrapper clips it: parked off-screen, the closed
+          panel used to make the page wider than the phone. */}
       <div
-        className={cn(
-          "fixed top-0 right-0 z-50 h-dvh w-72 transform overflow-y-auto border-primary/30 border-l bg-panel transition-transform duration-300 ease-in-out lg:hidden",
-          mobileMenuOpen ? "translate-x-0" : "translate-x-full"
-        )}
+        className="pointer-events-none fixed inset-0 z-50 overflow-hidden lg:hidden"
+        inert={!mobileMenuOpen}
       >
-        {/* CRT scanline effect */}
-        <div className="crt-scanlines pointer-events-none absolute inset-0 opacity-[0.03]" />
-        {/* Menu Header - Tron terminal style */}
-        <div className="relative flex h-14 items-center justify-between border-primary/20 border-b px-4">
-          {/* Top accent line */}
-          <div className="absolute top-0 right-8 left-0 h-px bg-gradient-to-r from-primary/60 via-primary/30 to-transparent" />
+        <div
+          className={cn(
+            "pointer-events-auto absolute top-0 right-0 h-dvh w-72 transform overflow-y-auto border-primary/30 border-l bg-panel transition-transform duration-300 ease-in-out",
+            mobileMenuOpen ? "translate-x-0" : "translate-x-full"
+          )}
+        >
+          {/* CRT scanline effect */}
+          <div className="crt-scanlines pointer-events-none absolute inset-0 opacity-[0.03]" />
+          {/* Menu Header - Tron terminal style */}
+          <div className="relative flex h-14 items-center justify-between border-primary/20 border-b px-4">
+            {/* Top accent line */}
+            <div className="absolute top-0 right-8 left-0 h-px bg-gradient-to-r from-primary/60 via-primary/30 to-transparent" />
 
-          <span className="font-mono text-[11px] text-foreground tracking-[0.2em]">
-            NAVIGATION: <span className="text-foreground/70">00.SYS</span>
-          </span>
-
-          <button
-            type="button"
-            onClick={() => setMobileMenuOpen(false)}
-            className="flex items-center justify-center text-foreground/50 transition-colors hover:text-primary"
-            aria-label="Close menu"
-          >
-            <CloseIcon className="h-4 w-4" />
-          </button>
-        </div>
-
-        {/* Menu Content */}
-        <div className="relative flex flex-col p-4">
-          {/* Navigation Links */}
-          <nav className="flex flex-col gap-2">
-            {items.map((item, index) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                onClick={() => setMobileMenuOpen(false)}
-                className={cn(
-                  "group relative flex items-center gap-3 rounded border px-4 py-3 font-mono text-sm tracking-widest transition-all",
-                  pathname === item.href
-                    ? "border-primary bg-primary/10 text-primary"
-                    : "border-primary/20 text-foreground/80 hover:border-primary/50 hover:bg-primary/5 hover:text-primary"
-                )}
-              >
-                {/* Index number */}
-                <span className="font-mono text-[10px] text-primary/50">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-
-                {/* Label */}
-                <span>{item.label}</span>
-
-                {/* Active indicator */}
-                {pathname === item.href && (
-                  <span className="ml-auto font-mono text-[10px] text-primary">
-                    ACTIVE
-                  </span>
-                )}
-
-                {/* Corner accents */}
-                <span className="absolute top-0 left-0 h-2 w-2 border-primary/50 border-t border-l" />
-                <span className="absolute top-0 right-0 h-2 w-2 border-primary/50 border-t border-r" />
-                <span className="absolute bottom-0 left-0 h-2 w-2 border-primary/50 border-b border-l" />
-                <span className="absolute right-0 bottom-0 h-2 w-2 border-primary/50 border-r border-b" />
-              </Link>
-            ))}
-          </nav>
-
-          {/* Divider */}
-          <div className="my-6 h-px bg-gradient-to-r from-transparent via-primary/30 to-transparent" />
-
-          {/* Social Links */}
-          <div className="flex flex-col gap-3">
-            <span className="font-mono text-[10px] text-foreground tracking-widest">
-              EXTERNAL LINKS
+            <span className="font-mono text-[11px] text-foreground tracking-[0.2em]">
+              NAVIGATION: <span className="text-foreground/70">00.SYS</span>
             </span>
 
-            <a
-              href="https://github.com/educlopez/thegridcn-ui"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-3 rounded border border-primary/30 px-4 py-3 font-mono text-foreground text-sm tracking-wider transition-all hover:border-primary/50 hover:bg-primary/5 hover:text-primary"
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen(false)}
+              className="flex items-center justify-center text-foreground/50 transition-colors hover:text-primary"
+              aria-label="Close menu"
             >
-              <GitHubIcon className="h-5 w-5 text-primary" />
-              <span>GITHUB</span>
-            </a>
-
-            <a
-              href="https://x.com/educalvolpz"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-3 rounded border border-primary/30 px-4 py-3 font-mono text-foreground text-sm tracking-wider transition-all hover:border-primary/50 hover:bg-primary/5 hover:text-primary"
-            >
-              <XIcon className="h-5 w-5 text-primary" />
-              <span>X / TWITTER</span>
-            </a>
+              <CloseIcon className="h-4 w-4" />
+            </button>
           </div>
 
-          {/* Footer */}
-          <div className="mt-auto pt-6">
-            <div className="rounded border border-primary/30 bg-primary/5 p-3">
-              <div className="font-mono text-[10px] text-foreground tracking-widest">
-                SYSTEM STATUS
-              </div>
-              <div className="mt-1 font-mono text-primary text-xs">
-                ALL SYSTEMS OPERATIONAL
+          {/* Menu Content */}
+          <div className="relative flex flex-col p-4">
+            {/* Navigation Links */}
+            <nav className="flex flex-col gap-2">
+              {items.map((item, index) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className={cn(
+                    "group relative flex items-center gap-3 rounded border px-4 py-3 font-mono text-sm tracking-widest transition-all",
+                    pathname === item.href
+                      ? "border-primary bg-primary/10 text-primary"
+                      : "border-primary/20 text-foreground/80 hover:border-primary/50 hover:bg-primary/5 hover:text-primary"
+                  )}
+                >
+                  {/* Index number */}
+                  <span className="font-mono text-[10px] text-primary/50">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+
+                  {/* Label */}
+                  <span>{item.label}</span>
+
+                  {/* Active indicator */}
+                  {pathname === item.href && (
+                    <span className="ml-auto font-mono text-[10px] text-primary">
+                      ACTIVE
+                    </span>
+                  )}
+
+                  {/* Corner accents */}
+                  <span className="absolute top-0 left-0 h-2 w-2 border-primary/50 border-t border-l" />
+                  <span className="absolute top-0 right-0 h-2 w-2 border-primary/50 border-t border-r" />
+                  <span className="absolute bottom-0 left-0 h-2 w-2 border-primary/50 border-b border-l" />
+                  <span className="absolute right-0 bottom-0 h-2 w-2 border-primary/50 border-r border-b" />
+                </Link>
+              ))}
+            </nav>
+
+            {/* Divider */}
+            <div className="my-6 h-px bg-gradient-to-r from-transparent via-primary/30 to-transparent" />
+
+            {/* Social Links */}
+            <div className="flex flex-col gap-3">
+              <span className="font-mono text-[10px] text-foreground tracking-widest">
+                EXTERNAL LINKS
+              </span>
+
+              <a
+                href="https://github.com/educlopez/thegridcn-ui"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-3 rounded border border-primary/30 px-4 py-3 font-mono text-foreground text-sm tracking-wider transition-all hover:border-primary/50 hover:bg-primary/5 hover:text-primary"
+              >
+                <GitHubIcon className="h-5 w-5 text-primary" />
+                <span>GITHUB</span>
+              </a>
+
+              <a
+                href="https://x.com/educalvolpz"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-3 rounded border border-primary/30 px-4 py-3 font-mono text-foreground text-sm tracking-wider transition-all hover:border-primary/50 hover:bg-primary/5 hover:text-primary"
+              >
+                <XIcon className="h-5 w-5 text-primary" />
+                <span>X / TWITTER</span>
+              </a>
+            </div>
+
+            {/* Footer */}
+            <div className="mt-auto pt-6">
+              <div className="rounded border border-primary/30 bg-primary/5 p-3">
+                <div className="font-mono text-[10px] text-foreground tracking-widest">
+                  SYSTEM STATUS
+                </div>
+                <div className="mt-1 font-mono text-primary text-xs">
+                  ALL SYSTEMS OPERATIONAL
+                </div>
               </div>
             </div>
           </div>
