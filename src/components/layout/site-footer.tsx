@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { TheGridcnLogo } from "@/components/layout/thegridcn-logo";
 import { UplinkHeader } from "@/components/thegridcn/uplink-header";
+import { getProjects } from "@/lib/projects";
 
 interface FooterLink {
   description?: string;
@@ -45,40 +46,11 @@ const developColumn: FooterColumn = {
   title: "DEVELOP",
 };
 
-const byEduardoColumn: FooterColumn = {
-  links: [
-    {
-      description: "Beautiful React components with smooth animations",
-      external: true,
-      href: "https://smoothui.dev",
-      label: "smoothui.dev",
-    },
-    {
-      description: "Daily design & dev inspiration",
-      external: true,
-      href: "https://sparkbites.dev",
-      label: "sparkbites.dev",
-    },
-    {
-      description: "Level up your coding workflow",
-      external: true,
-      href: "https://codevator.dev",
-      label: "codevator.dev",
-    },
-    {
-      description: "Claude skill for crafting UI",
-      external: true,
-      href: "https://ui-craft.smoothui.dev",
-      label: "ui-craft",
-    },
-    {
-      description: "@educalvolpz",
-      external: true,
-      href: "https://x.com/educalvolpz",
-      label: "Twitter / X",
-    },
-  ],
-  title: "BY THE MAKER",
+const maker: FooterLink = {
+  description: "@educalvolpz",
+  external: true,
+  href: "https://x.com/educalvolpz",
+  label: "Twitter / X",
 };
 
 interface FooterLinkListProps {
@@ -187,7 +159,19 @@ function StatusHUD() {
   );
 }
 
-export function SiteFooter() {
+export async function SiteFooter() {
+  const projects = await getProjects();
+  const byEduardoColumn: FooterColumn = {
+    links: [
+      ...projects.map(({ name, url }) => ({
+        external: true,
+        href: url,
+        label: name,
+      })),
+      maker,
+    ],
+    title: "BY THE MAKER",
+  };
   const year = new Date().getFullYear();
 
   return (
