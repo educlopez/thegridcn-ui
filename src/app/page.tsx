@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SiteFooter } from "@/components/layout/site-footer";
 import { HomePage } from "./home-page";
 
 const title = "shadcn grid | Tron UI | The Gridcn";
@@ -25,5 +26,5 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <HomePage />;
+  return <HomePage footer={<SiteFooter />} />;
 }

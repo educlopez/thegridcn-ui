@@ -5,7 +5,7 @@ import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import * as React from "react";
-import { SiteFooter, TronHeader } from "@/components/layout";
+import { TronHeader } from "@/components/layout/tron-header";
 import { usePrimitive } from "@/components/registry/primitive-provider";
 import { PrimitiveSwitcherCompact } from "@/components/registry/primitive-switcher";
 import { SoundDeck } from "@/components/sounds/sound-deck";
@@ -526,7 +526,8 @@ function FeatureCard({
   );
 }
 
-export function HomePage() {
+/** `footer` comes from the server page: it reads its links from the network. */
+export function HomePage({ footer }: { footer: React.ReactNode }) {
   const { theme } = useTheme();
   const currentTheme = themeById.get(theme);
 
@@ -1416,7 +1417,7 @@ export function HomePage() {
         </section>
       </main>
 
-      <SiteFooter />
+      {footer}
     </div>
   );
 }
